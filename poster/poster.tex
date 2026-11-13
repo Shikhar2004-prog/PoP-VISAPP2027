@@ -1,0 +1,151 @@
+\documentclass[20pt, a0paper, portrait, margin=0mm, innermargin=18mm, blockverticalspace=9mm, colspace=12mm, subcolspace=0mm]{tikzposter}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath,amssymb,booktabs,graphicx,pifont,xcolor,multirow}
+\usetikzlibrary{arrows.meta,fit,positioning,calc}
+
+% ---------- shared with the paper: numbers and glyphs are generated from results/
+\newcommand{\ours}{PoP}
+\newcommand{\dv}[1]{\raisebox{-0.42ex}{\includegraphics[height=2.35ex]{dev/#1.pdf}}}
+\input{../paper/numbers}
+
+% ---------- colours (validated categorical palette used in the figures)
+\definecolor{popblue}{HTML}{2a78d6}
+\definecolor{popdark}{HTML}{14325c}
+\definecolor{poporange}{HTML}{eb6834}
+\definecolor{popgreen}{HTML}{1b8a5a}
+\definecolor{ink}{HTML}{1d1d1b}
+\definecolor{paper}{HTML}{f6f5f1}
+
+\definecolorstyle{PoPColors}{
+  \colorlet{colorOne}{popdark}\colorlet{colorTwo}{popblue}\colorlet{colorThree}{poporange}
+}{
+  \colorlet{backgroundcolor}{paper}\colorlet{framecolor}{white}
+  \colorlet{titlefgcolor}{white}\colorlet{titlebgcolor}{popdark}
+  \colorlet{blocktitlebgcolor}{popdark}\colorlet{blocktitlefgcolor}{white}
+  \colorlet{blockbodybgcolor}{white}\colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{popblue}\colorlet{innerblocktitlefgcolor}{white}
+  \colorlet{innerblockbodybgcolor}{white}\colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{white}\colorlet{noteframecolor}{popblue}
+}
+\usecolorstyle{PoPColors}
+\defineblockstyle{PoPBlock}{titlewidthscale=1, bodywidthscale=1, titleleft, titleoffsetx=0pt, titleoffsety=0pt,
+  bodyoffsetx=0pt, bodyoffsety=0pt, bodyverticalshift=0pt, roundedcorners=0, linewidth=0pt,
+  titleinnersep=9mm, bodyinnersep=11mm}{
+  \draw[draw=none, fill=blockbodybgcolor] (blockbody.south west) rectangle (blocktitle.north east);
+  \ifBlockHasTitle
+    \draw[draw=none, fill=blocktitlebgcolor] (blocktitle.south west) rectangle (blocktitle.north east);
+    \draw[draw=none, fill=poporange] (blocktitle.south west) rectangle ($(blocktitle.south east)+(0,-4mm)$);
+  \fi}
+\useblockstyle{PoPBlock}
+\definetitlestyle{PoPTitle}{width=\paperwidth, roundedcorners=0, linewidth=0pt, innersep=13mm, titletotopverticalspace=0mm,
+  titletoblockverticalspace=9mm}{
+  \draw[draw=none, fill=titlebgcolor] (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+  \draw[draw=none, fill=poporange] (\titleposleft,\titleposbottom) rectangle (\titleposright,\titleposbottom+8mm);}
+\usetitlestyle{PoPTitle}
+
+\newcommand{\bignum}[2]{\begin{minipage}[t]{0.32\linewidth}\centering{\color{popblue}\fontsize{40}{46}\selectfont\bfseries #1}\\[4mm]{\normalsize #2}\end{minipage}}
+\newcommand{\kp}[1]{{\color{popblue}\bfseries #1}}
+
+\title{\parbox{0.96\linewidth}{\centering\fontsize{84}{96}\selectfont\bfseries Pixels over Priors\\[5mm] \fontsize{48}{58}\selectfont Debiasing Vision-Language Readers of Degraded Devanagari Words}}
+\author{\vspace{4mm}\fontsize{38}{46}\selectfont Shikhar Dubey}
+\institute{\fontsize{32}{40}\selectfont Indian Institute of Technology Mandi, Himachal Pradesh, India \quad$\cdot$\quad s24130@students.iitmandi.ac.in \quad$\cdot$\quad VISAPP 2027}
+
+\begin{document}
+\maketitle[width=\paperwidth]
+
+% ================= full-width architecture
+\block{PoP at a glance: a real test word, end to end}{
+  \centering\includegraphics[width=0.9\linewidth]{arch_standalone.pdf}\\[3mm]
+  \normalsize The VLM reads \dv{a_samuh}, a valid but wrong word; the bars are PoP's real per-expert scores: E3 and E4 put the printed \dv{a_sampurn} on top.
+}
+
+\begin{columns}
+\column{0.333}
+\block{1 \;The problem: VLMs guess words}{
+  When pixels are ambiguous, a VLM's language prior wins: it outputs a \kp{fluent, correctly spelled word that is not in the image}. Spell-checkers cannot catch these \emph{real-word errors}.
+}
+\block{2 \;Diagnosis: prior pull is real}{
+  \kp{Data:} \NtestWords{} page-disjoint Mozhi-Hindi test words $\times$ 5 down-sampling factors = \NtestImgs{} images; 3 Qwen VLMs + Tesseract 5.\\[4mm]
+  \centering\includegraphics[width=0.9\linewidth]{figs/diag.pdf}\\[4mm]
+  \raggedright
+  \begin{itemize}
+    \item \kp{\PctRWshareVLM{}} of Qwen2.5-VL-7B errors are valid words; Tesseract: \PctRWshareTess.
+    \item Substitutes sit at the \kp{\FPCvlm{}} frequency percentile among equidistant competitors (chance 50).
+  \end{itemize}
+}
+\block{3 \;Pseudo-word probe}{
+  Render a \emph{non-word} one visual confusion away from a real word (\dv{p_ba}$\to$\dv{p_va}) and ask the VLM to read it.\\[4mm]
+  \centering\includegraphics[width=0.82\linewidth]{figs/probe.pdf}\\[4mm]
+  \raggedright Even on \kp{clean} renders the VLM rewrites \kp{\AutoCorrClean} of non-words into valid words, against \RealClean{} accuracy on real words; \kp{\AutoCorrFour} at $\times4$.
+}
+
+\block{Short words suffer most}{
+  \centering{\normalsize\resizebox{0.92\linewidth}{!}{\input{tables/length}}}\\[2mm]
+  \raggedright\small 1-akshara words: VLM worse than Tesseract; PoP \LenOneGreedy\%$\to$\LenOnePop\%.
+}
+\block{Take-aways}{
+  \begin{itemize}
+    \item VLMs on degraded Devanagari \kp{guess words}.
+    \item \kp{Subtracting} their prior does not help.
+    \item Use the \kp{right prior} and a reader that \kp{fails differently}.
+  \end{itemize}
+}
+\column{0.333}
+\block{4 \;Why subtracting the prior fails}{
+  Contrastive decoding (VCD, M3ID, ICD, our bank) \kp{never helps}: validation always selects $\lambda=0$.\\[6mm]
+  \centering\includegraphics[width=0.78\linewidth]{figs/lambda.pdf}\\[3mm]
+  \raggedright\kp{Prop.\ 2:} for truth $y$ vs.\ competitor $z$, subtraction can fix an error only if $y$ is a-priori \emph{rarer}, and can only break a correct reading if $y$ is more probable.\\[4mm]
+  \centering{\normalsize\resizebox{0.78\linewidth}{!}{\input{tables/theory}}}\\[2mm]
+  \raggedright\small Non-words, where the truth is rarer: subtraction works (\ProbeMapFour$\to$\ProbePmiFour{} faithful at $\times4$).
+}
+\block{5 \;Method: a gated product of four experts}{
+  Rescore a small candidate set $\mathcal{C}(x)$ (VLM n-best $\cup$ Tesseract $\cup$ lexicon look-alikes):
+  \[\hat y=\arg\max_{c\in\mathcal{C}(x)}\ \mathbf{w}_{b(x)}^{\top}\boldsymbol{\phi}(c,x)\]
+  \vspace{-6mm}
+  \begin{itemize}
+    \item \kp{E1} image evidence $\log p_\theta(c\,|\,x)$ (teacher forcing, shared KV cache)
+    \item \kp{E2} VLM's generic prior $\log\frac1K\sum_k p_\theta(c\,|\,x'_k)$ over real crops
+    \item \kp{E3} document prior: word frequencies of the collection
+    \item \kp{E4} second reader: confusion-channel $\log P(t\,|\,c)$ of Tesseract, whose errors are \emph{non-words}
+    \item \kp{Gate} $b(x)$: entropy of the E1 posterior $\Rightarrow$ 3 weight sets
+  \end{itemize}
+  \kp{18 weights}, fitted by conditional likelihood on labelled words. \kp{No reader is fine-tuned.}\\[3mm]
+  \kp{Prop.\ 1:} with weights $(1,-1,1)$ on (E1, E2, E3) PoP is the Bayes reading under the document prior; PoP tempers these weights and adds E4.
+}
+\block{6 \;Results}{
+  \centering
+  \bignum{\WERgreedy\,$\rightarrow$\,\WERpop}{WER (\%), all levels}\hfill
+  \bignum{\WERgreedyFour\,$\rightarrow$\,\WERpopFour}{WER (\%) at $\times4$}\hfill
+  \bignum{\RelGreedy\%}{relative error cut}\\[10mm]
+  {\normalsize\resizebox{\linewidth}{!}{\input{tables/factor}}}\\[4mm]
+  \raggedright\small All gains $p\le0.001$ (page-clustered paired bootstrap).
+  
+}
+
+\column{0.333}
+\block{7 \;Across readers}{
+  \centering{\normalsize\resizebox{\linewidth}{!}{\input{tables/models}}}
+}
+\block{8 \;Not just ``use Tesseract''}{
+  \centering{\normalsize\resizebox{0.9\linewidth}{!}{\input{tables/decision}}}\\[6mm]
+  \raggedright
+  \begin{itemize}
+    \item Keeps the VLM when Tesseract is wrong: \kp{\DecVlmOnly\%}.
+    \item Recovers \kp{\DecBothWrongFixed} words that \emph{both} readers missed.
+    \item Beats the oracle that picks the right reader: \kp{\DecPop\% vs.\ \DecOracle\%}.
+  \end{itemize}
+}
+\block{9 \;Qualitative analysis}{
+  \centering\includegraphics[width=0.86\linewidth]{figs/qual.pdf}\\[4mm]
+  \raggedright\small Rows chosen by a fixed rule, including failures. Overall PoP fixes \QualFixed{} greedy errors and breaks \QualBroken{} correct readings.
+}
+\block{10 \;Ablations and label efficiency}{
+  \begin{itemize}
+    \item 100 labelled words: \kp{\WERdeHundred\%} WER (600 words: \WERpop\%).
+    \item Removing the 2nd reader: $+$\DdropReader{} pts; the document prior: $+$\DdropDoc{} pts.
+    \item Fitted on $\times1$--$\times3$ only, it transfers to $\times4/\times6$: \WERtransfer\%.
+  \end{itemize}
+}
+\end{columns}
+\end{document}

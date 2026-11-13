@@ -1,0 +1,60 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+% algorithm2e is not installed here; stub the three macros SCITEPRESS.sty configures
+\newcommand{\AlCapFnt}{}\newcommand{\SetAlCapHSkip}[1]{}\newcommand{\SetAlCapNameFnt}[1]{}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{pifont}
+\usepackage[section,above,below]{placeins}
+\usepackage{flushend}
+\usetikzlibrary{arrows.meta,fit,positioning,calc}
+\usepackage[bottom]{footmisc}
+\usepackage{SCITEPRESS}     % Please add other packages that you may need BEFORE the SCITEPRESS.sty package.
+
+% Devanagari words are typeset as vector glyph images (pango/HarfBuzz shaping) so the paper builds with pdflatex.
+\newcommand{\dv}[1]{\raisebox{-0.42ex}{\includegraphics[height=2.35ex]{dev/#1.pdf}}}
+\newcommand{\ours}{PoP}
+\definecolor{gainc}{RGB}{0,110,60}
+\definecolor{lossc}{RGB}{170,30,30}
+\input{numbers}
+
+\begin{document}
+
+\title{Pixels over Priors: Debiasing Vision-Language Readers of Degraded Devanagari Words}
+
+\author{\authorname{Anonymous Authors\sup{1}}
+\affiliation{\sup{1}Anonymous Institution}
+\email{anonymous@anonymous.org}
+}
+
+\keywords{Text Recognition, Vision-Language Models, Language Prior, Contrastive Decoding, Degraded Documents, Devanagari.}
+
+\abstract{\input{abstract}}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+\input{sec_intro}
+\input{sec_related}
+\input{sec_method}
+\input{sec_setup}
+\input{sec_results}
+\input{sec_conclusion}
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{refs}}
+
+\end{document}

@@ -1,0 +1,12 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 18.23it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 18.20it/s]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+/storage/shikhar/visapp_pop/code/06_probe.py:106: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  print(X.groupby('s').apply(lambda d: pd.Series(dict(prefer_pseudo_map=(d.lp_pseudo > d.lp_word).mean(),
+   prefer_pseudo_map  prefer_pseudo_pmi1
+s                                       
+1              0.842               0.990
+2              0.824               0.988
+3              0.752               0.966
+4              0.570               0.930
+6              0.086               0.552

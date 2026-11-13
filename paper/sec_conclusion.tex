@@ -1,0 +1,29 @@
+\section{\uppercase{Discussion}}
+\label{sec:discussion}
+
+\noindent\textbf{When to use \ours{}.} \ours{} pays off when three conditions hold: a VLM reads a script with a large, frequency-skewed vocabulary; a classical recogniser exists whose errors are mostly non-words; and about a hundred words can be labelled. These conditions are common in digitisation projects for Indic and other low-resource scripts. A one-off labelling of 100 words (Fig.~\ref{fig:dataeff}) lowers WER from \WERgreedy\% to \WERdeHundred\% on top of a frozen VLM, with no GPU training.
+
+\noindent\textbf{Cost.} Beyond the VLM's own decoding, \ours{} adds one prefill per word, cached look-ups for E2 and E3, and one string alignment for E4. The weights are fitted on a CPU in seconds, whereas fine-tuning would need thousands of labelled crops and a GPU per collection.
+
+\noindent\textbf{What should transfer.} The mechanism does not depend on Devanagari: a generic prior learned from web text meets a collection with its own vocabulary, and a reader that guesses words meets one that misreads glyphs. The diagnosis tools (real-word share, frequency percentile among competitors, pseudo-word probe) apply unchanged to any script with a lexicon. The weights, however, are collection-specific and must be refitted. Weights fitted on light degradation already transfer to heavy degradation (Table~\ref{tab:ablation}).
+
+\noindent\textbf{Relation to fine-tuning.} Training-based fixes such as reinforcement fine-tuning~\cite{he2025seeing} change the reader itself. \ours{} is complementary and can rescore a fine-tuned VLM's candidates equally well.
+
+\section{\uppercase{Limitations and Conclusion}}
+\label{sec:conclusion}
+
+\noindent\textbf{Limitations.}
+\begin{itemize}
+\item The degradation is synthetic (box downsampling) and the word boxes are given.
+\item The study covers one script, printed text and one VLM family (Qwen); other VLM families and handwriting are untested.
+\item The probe uses rendered fonts, not scans.
+\item We do not compare with recognisers fine-tuned on Mozhi. \ours{} targets frozen readers and could rescore the n-best list of any recogniser, including a fine-tuned one.
+\item E2 uses a small bank ($K{=}8$). Bank sizes $K\in\{1,2,4,8\}$ were compared only for pure subtraction, where every size selected $\lambda{=}0$; larger banks inside \ours{} are untested.
+\item \ours{} needs a training-page lexicon, a classical OCR engine for its strongest variant, and a small labelled set. Without Tesseract, removed both as expert and as candidate source, it reaches \WERpopVLMonly\% WER. That improves on greedy decoding and candidate MAP but trails the fusion baselines, which still draw candidates from Tesseract.
+\item Gains are bounded by candidate recall, which collapses at $\times6$.
+\item E2 and the gate are interpretable but add little accuracy. We keep them because they make the division of labour between evidence and prior measurable (Table~\ref{tab:weights}), not because they drive the gains.
+\end{itemize}
+
+\noindent\textbf{Conclusion.} VLM readers of degraded Devanagari fail by \emph{guessing words}: they substitute familiar, valid words for ambiguous pixels and even rewrite sharp non-words. Subtracting the language prior does not help, because for frequent words the prior is usually right. What helps is to read with the \emph{right} prior, that of the document collection, and to let a reader that fails differently arbitrate the VLM's guesses. \ours{} does this with 18 weights learned from at most 600 labelled words, and lowers word error by \RelGreedy\% relative overall and \RelFour\% at $\times4$ downsampling. The same diagnosis and remedy should transfer to other scripts and to historical documents, where VLM guesses are equally hard to detect.
+
+\noindent\textbf{Reproducibility.} The page-disjoint split, all code, the cached model scores and the scripts that generate every number, table and figure in this paper will be released upon publication.

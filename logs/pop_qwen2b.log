@@ -1,0 +1,45 @@
+PoP w/o gate
+PoP w/o VLM prior (E2)
+PoP w/o doc prior (E3)
+PoP w/o 2nd reader (E4)
+PoP w/o image evidence (E1) = learned text-only
+PoP VLM-only (no Tesseract anywhere)
+PoP + all VLM nulls
+PoP, 2 bins
+PoP, 5 bins
+Prior swap (E1+E2+E3, no gate)
+Fusion (E1+E3, no gate)
+                                             method     wer     cer      rw      nw  recall
+0                                        PoP (ours)  0.2390  0.2006  0.2149  0.0241  0.8345
+1                                      PoP w/o gate  0.2392  0.1992  0.2137  0.0255  0.8345
+2                            PoP w/o VLM prior (E2)  0.2458  0.2053  0.2234  0.0223  0.8345
+3                            PoP w/o doc prior (E3)  0.3007  0.2310  0.1710  0.1297  0.8345
+4                           PoP w/o 2nd reader (E4)  0.2968  0.2541  0.2711  0.0258  0.8345
+5   PoP w/o image evidence (E1) = learned text-only  0.3821  0.3113  0.3154  0.0667  0.8345
+6              PoP VLM-only (no Tesseract anywhere)  0.3211  0.3000  0.2894  0.0317  0.8345
+7                               PoP + all VLM nulls  0.2361  0.1985  0.2104  0.0257  0.8345
+8                                       PoP, 2 bins  0.2382  0.1988  0.2131  0.0251  0.8345
+9                                       PoP, 5 bins  0.2371  0.1997  0.2102  0.0269  0.8345
+10                   Prior swap (E1+E2+E3, no gate)  0.2997  0.2584  0.2708  0.0289  0.8345
+11                          Fusion (E1+E3, no gate)  0.3252  0.2796  0.3085  0.0167  0.8345
+12                             PoP fit on s<=3 only  0.2415  0.2015  0.2176  0.0239  0.8345
+13                Rule: VLM if word, else Tesseract  0.3684  0.3420  0.2575  0.1109  0.8345
+14                                      Tesseract 5  0.5125  0.4583  0.0923  0.4202  0.8345
+15                                       VLM greedy  0.4272  0.3815  0.2415  0.1857  0.8345
+16                                   VLM beam top-1  0.3957  0.5006  0.2271  0.1686  0.8345
+17                                    Candidate MAP  0.3928  0.3315  0.2257  0.1672  0.8345
+18                        Noisy channel (text-only)  0.3943  0.3758  0.2657  0.1287  0.8345
+19                        Shallow fusion (+unigram)  0.3251  0.2786  0.2848  0.0403  0.8345
+20                                VCD (noise image)  0.3942  0.3259  0.2161  0.1781  0.8345
+21                            M3ID-style (no image)  0.3928  0.3315  0.2257  0.1672  0.8345
+22                        ICD (one unrelated image)  0.3928  0.3315  0.2257  0.1672  0.8345
+23                 Cross-image PMI (bank, λ on val)  0.3923  0.3291  0.2158  0.1766  0.8345
+         mean       std
+n                      
+10   0.285050  0.026322
+25   0.269967  0.022035
+50   0.252717  0.006215
+100  0.244633  0.004088
+200  0.240933  0.000945
+400  0.240033  0.000872
+600  0.239000       NaN

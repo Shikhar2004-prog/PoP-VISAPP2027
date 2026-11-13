@@ -1,0 +1,73 @@
+s,ours,ref,d_wer,lo,hi,p
+all,PoP: cross-image marginal (ours),VLM greedy,-0.03125,-0.03524040527310559,-0.02735767165598502,0.001
+all,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+all,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+all,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+all,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+all,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.019999999999999907,-0.026116065827766065,-0.013804203079334113,0.001
+all,PoP-adaptive (ours),VLM greedy,-0.03125,-0.03524040527310559,-0.02735767165598502,0.001
+all,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+all,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+all,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+all,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+all,PoP-adaptive (ours),Noisy channel (text-only),-0.019999999999999907,-0.026116065827766065,-0.013804203079334113,0.001
+1,PoP: cross-image marginal (ours),VLM greedy,-0.03125,-0.04033800716449121,-0.022630506207401625,0.001
+1,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+1,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+1,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+1,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+1,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.02416666666666667,-0.035834475780127946,-0.013787454190395924,0.001
+1,PoP-adaptive (ours),VLM greedy,-0.03125,-0.04033800716449121,-0.022630506207401625,0.001
+1,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+1,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+1,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+1,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+1,PoP-adaptive (ours),Noisy channel (text-only),-0.02416666666666667,-0.035834475780127946,-0.013787454190395924,0.001
+2,PoP: cross-image marginal (ours),VLM greedy,-0.0320833333333333,-0.039642958632728466,-0.02450039187650507,0.001
+2,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+2,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+2,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+2,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+2,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.02124999999999999,-0.03113173936595105,-0.010804922943247823,0.001
+2,PoP-adaptive (ours),VLM greedy,-0.0320833333333333,-0.039642958632728466,-0.02450039187650507,0.001
+2,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+2,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+2,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+2,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+2,PoP-adaptive (ours),Noisy channel (text-only),-0.02124999999999999,-0.03113173936595105,-0.010804922943247823,0.001
+3,PoP: cross-image marginal (ours),VLM greedy,-0.04249999999999998,-0.05193171452044486,-0.033516754674575634,0.001
+3,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+3,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+3,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+3,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+3,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.02833333333333332,-0.03980569852425243,-0.016757134816595465,0.001
+3,PoP-adaptive (ours),VLM greedy,-0.04249999999999998,-0.05193171452044486,-0.033516754674575634,0.001
+3,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+3,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+3,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+3,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+3,PoP-adaptive (ours),Noisy channel (text-only),-0.02833333333333332,-0.03980569852425243,-0.016757134816595465,0.001
+4,PoP: cross-image marginal (ours),VLM greedy,-0.043333333333333335,-0.05315058939149475,-0.03391161552888132,0.001
+4,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+4,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+4,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+4,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+4,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.02041666666666675,-0.030911255982766332,-0.010167929202851074,0.001
+4,PoP-adaptive (ours),VLM greedy,-0.043333333333333335,-0.05315058939149475,-0.03391161552888132,0.001
+4,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+4,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+4,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+4,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+4,PoP-adaptive (ours),Noisy channel (text-only),-0.02041666666666675,-0.030911255982766332,-0.010167929202851074,0.001
+6,PoP: cross-image marginal (ours),VLM greedy,-0.00708333333333333,-0.011600575844019707,-0.002675957207207202,0.001
+6,PoP: cross-image marginal (ours),Candidate MAP,0.0,0.0,0.0,2.0
+6,PoP: cross-image marginal (ours),VCD (noise image),0.0,0.0,0.0,2.0
+6,PoP: cross-image marginal (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+6,PoP: cross-image marginal (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+6,PoP: cross-image marginal (ours),Noisy channel (text-only),-0.005833333333333357,-0.010177476589206171,-0.0013256838131760268,0.014
+6,PoP-adaptive (ours),VLM greedy,-0.00708333333333333,-0.011600575844019707,-0.002675957207207202,0.001
+6,PoP-adaptive (ours),Candidate MAP,0.0,0.0,0.0,2.0
+6,PoP-adaptive (ours),VCD (noise image),0.0,0.0,0.0,2.0
+6,PoP-adaptive (ours),ICD (one unrelated image),0.0,0.0,0.0,2.0
+6,PoP-adaptive (ours),M3ID-style (no image),0.0,0.0,0.0,2.0
+6,PoP-adaptive (ours),Noisy channel (text-only),-0.005833333333333357,-0.010177476589206171,-0.0013256838131760268,0.014

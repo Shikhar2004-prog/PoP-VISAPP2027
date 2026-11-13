@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{WER, all factors} & \multicolumn{3}{c}{WER at $\times4$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Reader & greedy & fusion & \ours{} & greedy & fusion & \ours{}\\
+\midrule
+Qwen2.5-VL-7B & 39.2 & 32.9 & \textbf{24.4} & 44.0 & 33.2 & \textbf{19.5}\\
+Qwen2.5-VL-3B & 56.5 & 47.4 & \textbf{32.2} & 66.5 & 51.8 & \textbf{30.8}\\
+Qwen2-VL-2B & 42.7 & 32.5 & \textbf{23.9} & 46.2 & 31.8 & \textbf{19.9}\\
+\bottomrule
+\end{tabular}

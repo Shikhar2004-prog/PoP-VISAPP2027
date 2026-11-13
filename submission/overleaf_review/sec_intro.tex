@@ -1,0 +1,24 @@
+\section{\uppercase{Introduction}}
+\label{sec:introduction}
+
+\noindent Vision-language models (VLMs) are now strong general-purpose text readers~\cite{bai2025qwen25vl,liu2024ocrbench} and are increasingly used for scripts that dedicated OCR serves poorly. Their reading mixes two sources: what the pixels show and what the language model expects. On a clean crop the two agree. On a blurred or low-resolution Devanagari word they can disagree, and the model's language prior often wins. The output is a fluent, correctly spelled word that is \emph{not the word in the image} (Fig.~\ref{fig:teaser}). Such real-word errors are the most damaging kind for digitisation: spell-checkers and lexicon filters cannot see them, and a reader of the transcript has no reason to doubt them.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/teaser.pdf}
+\caption{\textbf{Prior pull on degraded Devanagari.} Test words downsampled $\times3$/$\times4$, selected by a fixed rule (first word IDs). Qwen2.5-VL-7B returns a \emph{valid but wrong} word each time. \ours{} recovers the printed word, both when Tesseract is right (rows 3--4) and when both readers are wrong (rows 1--2).}
+\label{fig:teaser}
+\end{figure}
+
+We study this \emph{prior pull} and remove it at decoding time. Measuring it takes care. The obvious test, whether the substitute is more frequent than the truth, is misleading under Zipf's law: substitutes are usually rarer than the frequent function words they replace, so the test \emph{hides} the effect. We instead compare each substitute with lexicon words equally close to the truth, check the model's own marginal prior, and probe the reader with rendered non-words one visual confusion away from a real word.
+
+The natural fix is to subtract the prior, as contrastive decoding does for VLM hallucination~\cite{leng2024vcd,favero2024m3id,zhao2025icd}. It fails here, as it failed in a recent study of historical OCR~\cite{karamolegkou2026reading}. For short, frequent words the prior is usually right, so removing it promotes rare look-alikes. Our analysis points elsewhere. The VLM's prior is the \emph{wrong} prior, learned from web text rather than the document collection, and the VLM is the wrong reader to arbitrate its own guesses. A classical recogniser fails differently: its errors are garbled non-words, not fluent substitutions.
+
+\ours{} (\emph{Pixels over Priors}) acts on both observations. It rescores a candidate set built from the VLM n-best list, a Tesseract reading and learned visual-confusion edits. The score is a log-linear product of four experts: image evidence, the VLM's generic prior (estimated in distribution from a bank of real crops), the document prior, and a confusion-channel likelihood of the low-prior reader. The experts are weighed per image according to how legible the crop is. Only 18 weights are learned, from 600 labelled validation words, and 100 words already recover most of the gain.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item[(1)] \textbf{Diagnosis.} On \NtestImgs{} page-disjoint test images of printed Hindi at five degradation levels, \PctRWshareVLM{} of Qwen2.5-VL-7B errors are valid words, against \PctRWshareTess{} for Tesseract. The substitutes sit at the \FPCvlm{} frequency percentile among equidistant competitors (chance 50\%). On \emph{clean} renders the model rewrites \AutoCorrClean{} of non-words into valid words.
+\item[(2)] \textbf{Negative result.} Subtracting the prior with any of four null estimates (noise image, no image, one image, an in-distribution bank) never helps: at no degradation level does it remove more than one validation error in 600, and any substantial weight increases error sharply. The same subtraction does restore faithful reading of non-words (\ProbeMapFour$\to$\ProbePmiFour{} at $\times4$): it helps only when the truth is the rarer string.
+\item[(3)] \textbf{Method.} \ours{} is an 18-parameter product of experts over frozen readers that swaps the generic prior for the document prior and adds a low-prior second reader. It cuts pooled WER from \WERgreedy\% to \WERpop\% and, at $\times4$ downsampling, from \WERgreedyFour\% to \WERpopFour\%. Fitted on only 100 labelled words it still reaches \WERdeHundred\%, and the gains hold across three VLM readers. Gains are tested with page-clustered paired bootstrap, ablated per expert, and examined qualitatively, including failures.
+\end{itemize}

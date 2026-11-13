@@ -1,0 +1,31 @@
+group,variant,lam,val_acc,test_wer,note
+bank size,K=1,0.0,0.6003333333333334,0.37683333333333335,mean over 8 disjoint banks; sd=0.0000
+bank size,K=2,0.0,0.6003333333333334,0.37683333333333335,mean over 4 disjoint banks; sd=0.0000
+bank size,K=4,0.0,0.6003333333333334,0.37683333333333335,mean over 2 disjoint banks; sd=0.0000
+bank size,K=8,0.0,0.6003333333333334,0.37683333333333335,mean over 1 disjoint banks; sd=0.0000
+null,none (MAP),0.0,0.6003333333333334,0.37683333333333335,
+null,noise (VCD),0.0,0.6003333333333334,0.37683333333333335,
+null,no image (M3ID),0.0,0.6003333333333334,0.37683333333333335,
+null,blank,0.0,0.6003333333333334,0.37683333333333335,
+null,shuffled x,0.0,0.6003333333333334,0.37683333333333335,
+null,one image (ICD),0.0,0.6003333333333334,0.37683333333333335,
+null,unigram corpus,0.0,0.6003333333333334,0.37683333333333335,
+null,bank K=8 (PoP),0.0,0.6003333333333334,0.37683333333333335,
+candidates,n-best only,0.0,0.5993333333333334,0.37775000000000003,test recall=0.7139
+candidates,n-best only [MAP],0.0,0.5993333333333334,0.37775000000000003,test recall=0.7139
+candidates,n-best + Tesseract,0.0,0.6003333333333334,0.377,test recall=0.7763
+candidates,n-best + Tesseract [MAP],0.0,0.6003333333333334,0.377,test recall=0.7763
+candidates,+ lexicon (learned channel),0.0,0.6003333333333334,0.37683333333333335,test recall=0.8190
+candidates,+ lexicon (learned channel) [MAP],0.0,0.6003333333333334,0.37683333333333335,test recall=0.8190
+scoring,PoP / length,0.0,0.595,0.3835833333333334,
+adaptive,"entropy, B=1",{0: np.float64(0.0)},0.6003333333333334,0.37683333333333335,
+adaptive,"entropy, B=2","{0: np.float64(0.0), 1: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"entropy, B=3","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"entropy, B=4","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"entropy, B=5","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0), 4: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"top-1 margin, B=1",{0: np.float64(0.0)},0.6003333333333334,0.37683333333333335,
+adaptive,"top-1 margin, B=2","{0: np.float64(0.0), 1: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"top-1 margin, B=3","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"top-1 margin, B=4","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,"top-1 margin, B=5","{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0), 4: np.float64(0.0)}",0.6003333333333334,0.37683333333333335,
+adaptive,oracle per-factor lambda,"{1: np.float64(0.0), 2: np.float64(0.05), 3: np.float64(0.0), 4: np.float64(0.0), 6: np.float64(0.0)}",0.6006666666666667,0.3766666666666667,

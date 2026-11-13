@@ -1,0 +1,27 @@
+{
+ "chosen": {
+  "Shallow fusion (+unigram)": -0.9,
+  "Unigram PMI (-unigram)": 0.0,
+  "VCD (noise image)": 0.05,
+  "M3ID-style (no image)": 0.0,
+  "Blank-image PMI": 0.05,
+  "Shuffled-x PMI": 0.05,
+  "ICD (one unrelated image)": 0.0,
+  "PoP: cross-image marginal (ours)": 0.05,
+  "PoP-adaptive (ours)": {
+   "edges": [
+    0.7269722585989619,
+    1.52683999783879
+   ],
+   "lam": {
+    "0": 0.0,
+    "1": 0.05,
+    "2": 0.0
+   }
+  }
+ },
+ "edges": [
+  0.7269722585989619,
+  1.52683999783879
+ ]
+}

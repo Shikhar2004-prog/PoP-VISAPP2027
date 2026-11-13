@@ -1,0 +1,13 @@
+\begin{tabular}{@{}lrc@{}}
+\toprule
+Case (VLM greedy / Tesseract) & $n$ & \ours{} correct\\
+\midrule
+both right & 4{,}589 & 99.9\\
+VLM right, Tesseract wrong & 2{,}704 & 95.3\\
+VLM wrong, Tesseract right & 1{,}261 & 92.3\\
+both wrong & 3{,}446 & 21.5\\
+\midrule
+oracle: pick the right reader & \multicolumn{2}{r}{71.3}\\
+\ours{} (all images) & \multicolumn{2}{r}{\textbf{75.6}}\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.tmp
+# LaTeX build files
+*.aux
+*.log
+*.blg
+*.out
+*.toc
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+!logs/*.log

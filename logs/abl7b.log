@@ -1,0 +1,30 @@
+{'group': 'bank size', 'variant': 'K=1', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'mean over 8 disjoint banks; sd=0.0000'}
+{'group': 'bank size', 'variant': 'K=2', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'mean over 4 disjoint banks; sd=0.0000'}
+{'group': 'bank size', 'variant': 'K=4', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'mean over 2 disjoint banks; sd=0.0000'}
+{'group': 'bank size', 'variant': 'K=8', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'mean over 1 disjoint banks; sd=0.0000'}
+{'group': 'null', 'variant': 'none (MAP)', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'noise (VCD)', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'no image (M3ID)', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'blank', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'shuffled x', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'one image (ICD)', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'unigram corpus', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'null', 'variant': 'bank K=8 (PoP)', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'candidates', 'variant': 'n-best only', 'lam': np.float64(0.0), 'val_acc': 0.5993333333333334, 'test_wer': 0.37775000000000003, 'note': 'test recall=0.7139'}
+{'group': 'candidates', 'variant': 'n-best only [MAP]', 'lam': 0.0, 'val_acc': 0.5993333333333334, 'test_wer': 0.37775000000000003, 'note': 'test recall=0.7139'}
+{'group': 'candidates', 'variant': 'n-best + Tesseract', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.377, 'note': 'test recall=0.7763'}
+{'group': 'candidates', 'variant': 'n-best + Tesseract [MAP]', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.377, 'note': 'test recall=0.7763'}
+{'group': 'candidates', 'variant': '+ lexicon (learned channel)', 'lam': np.float64(0.0), 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'test recall=0.8190'}
+{'group': 'candidates', 'variant': '+ lexicon (learned channel) [MAP]', 'lam': 0.0, 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': 'test recall=0.8190'}
+{'group': 'scoring', 'variant': 'PoP / length', 'lam': np.float64(0.0), 'val_acc': 0.595, 'test_wer': 0.3835833333333334, 'note': ''}
+{'group': 'adaptive', 'variant': 'entropy, B=1', 'lam': '{0: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'entropy, B=2', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'entropy, B=3', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'entropy, B=4', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'entropy, B=5', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0), 4: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'top-1 margin, B=1', 'lam': '{0: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'top-1 margin, B=2', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'top-1 margin, B=3', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'top-1 margin, B=4', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'top-1 margin, B=5', 'lam': '{0: np.float64(0.0), 1: np.float64(0.0), 2: np.float64(0.0), 3: np.float64(0.0), 4: np.float64(0.0)}', 'val_acc': 0.6003333333333334, 'test_wer': 0.37683333333333335, 'note': ''}
+{'group': 'adaptive', 'variant': 'oracle per-factor lambda', 'lam': '{1: np.float64(0.0), 2: np.float64(0.05), 3: np.float64(0.0), 4: np.float64(0.0), 6: np.float64(0.0)}', 'val_acc': 0.6006666666666667, 'test_wer': 0.3766666666666667, 'note': ''}

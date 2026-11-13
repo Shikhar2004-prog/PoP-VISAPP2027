@@ -1,0 +1,18 @@
+                               method     wer     cer      rw      nw     ppr  recall
+176                       Tesseract 5  0.5125  0.4583  0.0923  0.4202  0.2482  0.8345
+177                        VLM greedy  0.4272  0.3815  0.2415  0.1857  0.2495  0.8345
+178                    VLM beam top-1  0.3957  0.5006  0.2271  0.1686  0.2077  0.8345
+179                     Candidate MAP  0.3928  0.3315  0.2257  0.1672  0.2611  0.8345
+180          Candidate MAP (len-norm)  0.3960  0.5009  0.2264  0.1696  0.2065  0.8345
+181          Lexicon snap (text-only)  0.4117  0.3944  0.4090  0.0027  0.3034  0.8345
+182         Noisy channel (text-only)  0.3943  0.3758  0.2657  0.1287  0.4351  0.8345
+183         Shallow fusion (+unigram)  0.3251  0.2786  0.2848  0.0403  0.5449  0.8345
+184            Unigram PMI (-unigram)  0.3928  0.3315  0.2257  0.1672  0.2611  0.8345
+185                 VCD (noise image)  0.3942  0.3259  0.2161  0.1781  0.2507  0.8345
+186             M3ID-style (no image)  0.3928  0.3315  0.2257  0.1672  0.2611  0.8345
+187                   Blank-image PMI  0.3943  0.3267  0.2147  0.1797  0.2535  0.8345
+188                    Shuffled-x PMI  0.3939  0.3298  0.2162  0.1777  0.2513  0.8345
+189         ICD (one unrelated image)  0.3928  0.3315  0.2257  0.1672  0.2611  0.8345
+190  PoP: cross-image marginal (ours)  0.3923  0.3291  0.2158  0.1766  0.2491  0.8345
+191               PoP-adaptive (ours)  0.3934  0.3317  0.2238  0.1696  0.2591  0.8345
+{"Shallow fusion (+unigram)": -0.9, "Unigram PMI (-unigram)": 0.0, "VCD (noise image)": 0.05, "M3ID-style (no image)": 0.0, "Blank-image PMI": 0.05, "Shuffled-x PMI": 0.05, "ICD (one unrelated image)": 0.0, "PoP: cross-image marginal (ours)": 0.05, "PoP-adaptive (ours)": {"edges": [0.7269722585989619, 1.52683999783879], "lam": {"0": 0.0, "1": 0.05, "2": 0.0}}}

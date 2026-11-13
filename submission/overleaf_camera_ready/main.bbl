@@ -1,0 +1,213 @@
+\begin{thebibliography}{}
+
+\bibitem[Bai et~al., 2025]{bai2025qwen25vl}
+Bai, S., Chen, K., Liu, X., Wang, J., Ge, W., et~al. (2025).
+\newblock {Qwen2.5-VL} technical report.
+\newblock {\em arXiv preprint arXiv:2502.13923}.
+
+\bibitem[Bautista and Atienza, 2022]{bautista2022parseq}
+Bautista, D. and Atienza, R. (2022).
+\newblock Scene text recognition with permuted autoregressive sequence models.
+\newblock In {\em Proc. European Conf. on Computer Vision (ECCV)}, pages
+  178--196.
+
+\bibitem[Brill and Moore, 2000]{brill2000improved}
+Brill, E. and Moore, R.~C. (2000).
+\newblock An improved error model for noisy channel spelling correction.
+\newblock In {\em Proc. Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 286--293.
+
+\bibitem[Fang et~al., 2025]{fang2025cmivld}
+Fang, H., Zhou, C., Kong, J., Gao, K., Chen, B., Liang, T., Ma, G., and Xia,
+  S.-T. (2025).
+\newblock Grounding language with vision: A conditional mutual information
+  calibrated decoding strategy for reducing hallucinations in {LVLMs}.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[Fang et~al., 2021]{fang2021abinet}
+Fang, S., Xie, H., Wang, Y., Mao, Z., and Zhang, Y. (2021).
+\newblock Read like humans: Autonomous, bidirectional and iterative language
+  modeling for scene text recognition.
+\newblock In {\em Proc. IEEE/CVF Conf. on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 7098--7107.
+
+\bibitem[Faraz et~al., 2026]{faraz2026indicvision}
+Faraz, A. et~al. (2026).
+\newblock {IndicVisionBench}: Benchmarking cultural and multilingual
+  understanding in {VLMs}.
+\newblock In {\em Int. Conf. on Learning Representations (ICLR)}.
+
+\bibitem[Favero et~al., 2024]{favero2024m3id}
+Favero, A., Zancato, L., Trager, M., Choudhary, S., Perera, P., Achille, A.,
+  Swaminathan, A., and Soatto, S. (2024).
+\newblock Multi-modal hallucination control by visual information grounding.
+\newblock In {\em Proc. IEEE/CVF Conf. on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 14303--14312.
+
+\bibitem[Fiscus, 1997]{fiscus1997rover}
+Fiscus, J.~G. (1997).
+\newblock A post-processing system to yield reduced word error rates:
+  Recognizer output voting error reduction ({ROVER}).
+\newblock In {\em Proc. IEEE Workshop on Automatic Speech Recognition and
+  Understanding (ASRU)}, pages 347--354.
+
+\bibitem[Garbe, 2012]{garbe2012symspell}
+Garbe, W. (2012).
+\newblock {SymSpell}: Symmetric delete spelling correction algorithm.
+\newblock In {\em Software, https://github.com/wolfgarbe/SymSpell}.
+
+\bibitem[{GlotOCR Bench authors}, 2026]{glotocr2026}
+{GlotOCR Bench authors} (2026).
+\newblock {GlotOCR} bench: {OCR} models still struggle beyond a handful of
+  {Unicode} scripts.
+\newblock {\em arXiv preprint arXiv:2604.12978}.
+
+\bibitem[He et~al., 2025]{he2025seeing}
+He, Z. et~al. (2025).
+\newblock Seeing is believing? {M}itigating {OCR} hallucinations in multimodal
+  large language models.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[Hinton, 2002]{hinton2002poe}
+Hinton, G.~E. (2002).
+\newblock Training products of experts by minimizing contrastive divergence.
+\newblock {\em Neural Computation}, 14(8):1771--1800.
+
+\bibitem[Holtzman et~al., 2021]{holtzman2021surface}
+Holtzman, A., West, P., Shwartz, V., Choi, Y., and Zettlemoyer, L. (2021).
+\newblock Surface form competition: Why the highest probability answer isn't
+  always right.
+\newblock In {\em Proc. Conf. on Empirical Methods in Natural Language
+  Processing (EMNLP)}, pages 7038--7051.
+
+\bibitem[Karamolegkou et~al., 2026]{karamolegkou2026reading}
+Karamolegkou, A., Angleraud, N., Sagot, B., and Cl{\'e}rice, T. (2026).
+\newblock Reading or guessing? {V}isual grounding failures of vision-language
+  models for {OCR} in {Ancient Greek} editions.
+\newblock {\em arXiv preprint arXiv:2605.27750}.
+
+\bibitem[Kashid and Bhattacharyya, 2024]{kashid2024roundtrip}
+Kashid, H. and Bhattacharyya, P. (2024).
+\newblock {RoundTripOCR}: A data generation technique for enhancing post-{OCR}
+  error correction in low-resource {Devanagari} languages.
+\newblock In {\em Proc. Int. Conf. on Natural Language Processing (ICON)}.
+
+\bibitem[Kernighan et~al., 1990]{kernighan1990spelling}
+Kernighan, M.~D., Church, K.~W., and Gale, W.~A. (1990).
+\newblock A spelling correction program based on a noisy channel model.
+\newblock In {\em Proc. Int. Conf. on Computational Linguistics (COLING)},
+  pages 205--210.
+
+\bibitem[Kukich, 1992]{kukich1992techniques}
+Kukich, K. (1992).
+\newblock Techniques for automatically correcting words in text.
+\newblock {\em ACM Computing Surveys}, 24(4):377--439.
+
+\bibitem[Leng et~al., 2024]{leng2024vcd}
+Leng, S., Zhang, H., Chen, G., Li, X., Lu, S., Miao, C., and Bing, L. (2024).
+\newblock Mitigating object hallucinations in large vision-language models
+  through visual contrastive decoding.
+\newblock In {\em Proc. IEEE/CVF Conf. on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 13872--13882.
+
+\bibitem[Li et~al., 2016]{li2016mmi}
+Li, J., Galley, M., Brockett, C., Gao, J., and Dolan, B. (2016).
+\newblock A diversity-promoting objective function for neural conversation
+  models.
+\newblock In {\em Proc. NAACL-HLT}, pages 110--119.
+
+\bibitem[Li et~al., 2023a]{li2023trocr}
+Li, M., Lv, T., Chen, J., Cui, L., Lu, Y., Florencio, D., Zhang, C., Li, Z.,
+  and Wei, F. (2023a).
+\newblock {TrOCR}: Transformer-based optical character recognition with
+  pre-trained models.
+\newblock In {\em Proc. AAAI Conf. on Artificial Intelligence}, volume~37,
+  pages 13094--13102.
+
+\bibitem[Li et~al., 2023b]{li2023contrastive}
+Li, X.~L., Holtzman, A., Fried, D., Liang, P., Eisner, J., Hashimoto, T.,
+  Zettlemoyer, L., and Lewis, M. (2023b).
+\newblock Contrastive decoding: Open-ended text generation as optimization.
+\newblock In {\em Proc. Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 12286--12312.
+
+\bibitem[Liu et~al., 2024]{liu2024ocrbench}
+Liu, Y., Li, Z., Huang, M., Yang, B., Yu, W., Li, C., Yin, X.-C., Liu, C.-L.,
+  Jin, L., and Bai, X. (2024).
+\newblock {OCRBench}: On the hidden mystery of {OCR} in large multimodal
+  models.
+\newblock {\em Science China Information Sciences}, 67(12):220102.
+
+\bibitem[Mathew et~al., 2024]{mathew2024mozhi}
+Mathew, M., Mondal, A., and Jawahar, C.~V. (2024).
+\newblock Towards deployable {OCR} models for {Indic} languages.
+\newblock In {\em Proc. Int. Conf. on Pattern Recognition (ICPR)}.
+
+\bibitem[Nguyen et~al., 2021a]{nguyen2021dictionary}
+Nguyen, N., Nguyen, T., Tran, V., Tran, M.-T., Ngo, T.~D., Nguyen, T.~H., and
+  Hoai, M. (2021a).
+\newblock Dictionary-guided scene text recognition.
+\newblock In {\em Proc. IEEE/CVF Conf. on Computer Vision and Pattern
+  Recognition (CVPR)}, pages 7383--7392.
+
+\bibitem[Nguyen et~al., 2021b]{nguyen2021survey}
+Nguyen, T. T.~H., Jatowt, A., Coustaty, M., and Doucet, A. (2021b).
+\newblock Survey of post-{OCR} processing approaches.
+\newblock {\em ACM Computing Surveys}, 54(6):1--37.
+
+\bibitem[Och, 2003]{och2003mert}
+Och, F.~J. (2003).
+\newblock Minimum error rate training in statistical machine translation.
+\newblock In {\em Proc. Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 160--167.
+
+\bibitem[Saerens et~al., 2002]{saerens2002adjusting}
+Saerens, M., Latinne, P., and Decaestecker, C. (2002).
+\newblock Adjusting the outputs of a classifier to new a priori probabilities:
+  A simple procedure.
+\newblock {\em Neural Computation}, 14(1):21--41.
+
+\bibitem[Saluja et~al., 2017]{saluja2017error}
+Saluja, R., Adiga, D., Chaudhuri, P., Ramakrishnan, G., and Carman, M. (2017).
+\newblock Error detection and corrections in {Indic} {OCR} using {LSTMs}.
+\newblock In {\em Proc. Int. Conf. on Document Analysis and Recognition
+  (ICDAR)}, pages 17--22.
+
+\bibitem[Shi et~al., 2024]{shi2024cad}
+Shi, W., Han, X., Lewis, M., Tsvetkov, Y., Zettlemoyer, L., and Yih, W.-t.
+  (2024).
+\newblock Trusting your evidence: Hallucinate less with context-aware decoding.
+\newblock In {\em Proc. NAACL-HLT (Short Papers)}, pages 783--791.
+
+\bibitem[Singh, 2026]{singh2026devanagari}
+Singh, A.~P. (2026).
+\newblock Can {OCR-VLMs} read {Devanagari}? {A} stress-test benchmark and
+  post-correction study.
+\newblock {\em arXiv preprint arXiv:2606.29213}.
+
+\bibitem[Smith, 2007]{smith2007tesseract}
+Smith, R. (2007).
+\newblock An overview of the {Tesseract} {OCR} engine.
+\newblock In {\em Proc. Int. Conf. on Document Analysis and Recognition
+  (ICDAR)}, pages 629--633.
+
+\bibitem[Wang et~al., 2024]{wang2024qwen2vl}
+Wang, P., Bai, S., Tan, S., Wang, S., Fan, Z., et~al. (2024).
+\newblock {Qwen2-VL}: Enhancing vision-language model's perception of the world
+  at any resolution.
+\newblock {\em arXiv preprint arXiv:2409.12191}.
+
+\bibitem[Zhao et~al., 2025]{zhao2025icd}
+Zhao, J., Zhang, F., Sun, X., Kong, L., Tan, Z., and Feng, C. (2025).
+\newblock Cross-image contrastive decoding: Precise, lossless suppression of
+  language priors in large vision-language models.
+\newblock {\em arXiv preprint arXiv:2505.10634}.
+
+\bibitem[Zhao et~al., 2021]{zhao2021calibrate}
+Zhao, Z., Wallace, E., Feng, S., Klein, D., and Singh, S. (2021).
+\newblock Calibrate before use: Improving few-shot performance of language
+  models.
+\newblock In {\em Proc. Int. Conf. on Machine Learning (ICML)}, pages
+  12697--12706.
+
+\end{thebibliography}

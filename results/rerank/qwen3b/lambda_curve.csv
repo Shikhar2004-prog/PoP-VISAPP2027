@@ -1,0 +1,332 @@
+method,lam,val_acc
+Shallow fusion (+unigram),-0.0,0.44133333333333336
+Shallow fusion (+unigram),-0.05,0.4493333333333333
+Shallow fusion (+unigram),-0.1,0.45666666666666667
+Shallow fusion (+unigram),-0.15,0.4663333333333333
+Shallow fusion (+unigram),-0.2,0.4703333333333333
+Shallow fusion (+unigram),-0.25,0.47333333333333333
+Shallow fusion (+unigram),-0.3,0.4776666666666667
+Shallow fusion (+unigram),-0.35,0.482
+Shallow fusion (+unigram),-0.4,0.4866666666666667
+Shallow fusion (+unigram),-0.45,0.48933333333333334
+Shallow fusion (+unigram),-0.5,0.492
+Shallow fusion (+unigram),-0.55,0.493
+Shallow fusion (+unigram),-0.6,0.496
+Shallow fusion (+unigram),-0.65,0.49766666666666665
+Shallow fusion (+unigram),-0.7,0.5003333333333333
+Shallow fusion (+unigram),-0.75,0.501
+Shallow fusion (+unigram),-0.8,0.5
+Shallow fusion (+unigram),-0.85,0.5016666666666667
+Shallow fusion (+unigram),-0.9,0.5013333333333333
+Shallow fusion (+unigram),-0.95,0.5013333333333333
+Shallow fusion (+unigram),-1.0,0.5043333333333333
+Unigram PMI (-unigram),0.0,0.44133333333333336
+Unigram PMI (-unigram),0.05,0.43366666666666664
+Unigram PMI (-unigram),0.1,0.42633333333333334
+Unigram PMI (-unigram),0.15,0.4156666666666667
+Unigram PMI (-unigram),0.2,0.4036666666666667
+Unigram PMI (-unigram),0.25,0.39066666666666666
+Unigram PMI (-unigram),0.3,0.37666666666666665
+Unigram PMI (-unigram),0.35,0.3596666666666667
+Unigram PMI (-unigram),0.4,0.345
+Unigram PMI (-unigram),0.45,0.32766666666666666
+Unigram PMI (-unigram),0.5,0.30866666666666664
+Unigram PMI (-unigram),0.55,0.2866666666666667
+Unigram PMI (-unigram),0.6,0.269
+Unigram PMI (-unigram),0.65,0.25266666666666665
+Unigram PMI (-unigram),0.7,0.23766666666666666
+Unigram PMI (-unigram),0.75,0.223
+Unigram PMI (-unigram),0.8,0.20666666666666667
+Unigram PMI (-unigram),0.85,0.196
+Unigram PMI (-unigram),0.9,0.18466666666666667
+Unigram PMI (-unigram),0.95,0.17066666666666666
+Unigram PMI (-unigram),1.0,0.15933333333333333
+Unigram PMI (-unigram),1.05,0.14366666666666666
+Unigram PMI (-unigram),1.1,0.132
+Unigram PMI (-unigram),1.15,0.12133333333333333
+Unigram PMI (-unigram),1.2,0.11333333333333333
+Unigram PMI (-unigram),1.25,0.107
+Unigram PMI (-unigram),1.3,0.09833333333333333
+Unigram PMI (-unigram),1.35,0.094
+Unigram PMI (-unigram),1.4,0.08733333333333333
+Unigram PMI (-unigram),1.45,0.08433333333333333
+Unigram PMI (-unigram),1.5,0.081
+VCD (noise image),0.0,0.44133333333333336
+VCD (noise image),0.05,0.43733333333333335
+VCD (noise image),0.1,0.4246666666666667
+VCD (noise image),0.15,0.41533333333333333
+VCD (noise image),0.2,0.3953333333333333
+VCD (noise image),0.25,0.37466666666666665
+VCD (noise image),0.3,0.34833333333333333
+VCD (noise image),0.35,0.324
+VCD (noise image),0.4,0.296
+VCD (noise image),0.45,0.26966666666666667
+VCD (noise image),0.5,0.23866666666666667
+VCD (noise image),0.55,0.213
+VCD (noise image),0.6,0.184
+VCD (noise image),0.65,0.16333333333333333
+VCD (noise image),0.7,0.14466666666666667
+VCD (noise image),0.75,0.134
+VCD (noise image),0.8,0.11866666666666667
+VCD (noise image),0.85,0.10733333333333334
+VCD (noise image),0.9,0.09466666666666666
+VCD (noise image),0.95,0.08666666666666667
+VCD (noise image),1.0,0.077
+VCD (noise image),1.05,0.072
+VCD (noise image),1.1,0.06066666666666667
+VCD (noise image),1.15,0.052
+VCD (noise image),1.2,0.04466666666666667
+VCD (noise image),1.25,0.039
+VCD (noise image),1.3,0.037
+VCD (noise image),1.35,0.034
+VCD (noise image),1.4,0.03133333333333333
+VCD (noise image),1.45,0.029333333333333333
+VCD (noise image),1.5,0.02666666666666667
+M3ID-style (no image),0.0,0.44133333333333336
+M3ID-style (no image),0.05,0.43633333333333335
+M3ID-style (no image),0.1,0.4246666666666667
+M3ID-style (no image),0.15,0.4046666666666667
+M3ID-style (no image),0.2,0.385
+M3ID-style (no image),0.25,0.361
+M3ID-style (no image),0.3,0.32766666666666666
+M3ID-style (no image),0.35,0.299
+M3ID-style (no image),0.4,0.266
+M3ID-style (no image),0.45,0.24033333333333334
+M3ID-style (no image),0.5,0.20833333333333334
+M3ID-style (no image),0.55,0.18633333333333332
+M3ID-style (no image),0.6,0.16366666666666665
+M3ID-style (no image),0.65,0.14666666666666667
+M3ID-style (no image),0.7,0.13266666666666665
+M3ID-style (no image),0.75,0.11766666666666667
+M3ID-style (no image),0.8,0.10933333333333334
+M3ID-style (no image),0.85,0.10133333333333333
+M3ID-style (no image),0.9,0.09466666666666666
+M3ID-style (no image),0.95,0.08333333333333333
+M3ID-style (no image),1.0,0.07666666666666666
+M3ID-style (no image),1.05,0.071
+M3ID-style (no image),1.1,0.06433333333333334
+M3ID-style (no image),1.15,0.06
+M3ID-style (no image),1.2,0.05433333333333333
+M3ID-style (no image),1.25,0.049
+M3ID-style (no image),1.3,0.046
+M3ID-style (no image),1.35,0.043333333333333335
+M3ID-style (no image),1.4,0.041
+M3ID-style (no image),1.45,0.03766666666666667
+M3ID-style (no image),1.5,0.035666666666666666
+Blank-image PMI,0.0,0.44133333333333336
+Blank-image PMI,0.05,0.435
+Blank-image PMI,0.1,0.42633333333333334
+Blank-image PMI,0.15,0.415
+Blank-image PMI,0.2,0.3953333333333333
+Blank-image PMI,0.25,0.36866666666666664
+Blank-image PMI,0.3,0.3463333333333333
+Blank-image PMI,0.35,0.32233333333333336
+Blank-image PMI,0.4,0.28833333333333333
+Blank-image PMI,0.45,0.25866666666666666
+Blank-image PMI,0.5,0.22933333333333333
+Blank-image PMI,0.55,0.202
+Blank-image PMI,0.6,0.17566666666666667
+Blank-image PMI,0.65,0.15633333333333332
+Blank-image PMI,0.7,0.14166666666666666
+Blank-image PMI,0.75,0.127
+Blank-image PMI,0.8,0.113
+Blank-image PMI,0.85,0.102
+Blank-image PMI,0.9,0.09533333333333334
+Blank-image PMI,0.95,0.08733333333333333
+Blank-image PMI,1.0,0.076
+Blank-image PMI,1.05,0.06933333333333333
+Blank-image PMI,1.1,0.06166666666666667
+Blank-image PMI,1.15,0.056
+Blank-image PMI,1.2,0.052333333333333336
+Blank-image PMI,1.25,0.04833333333333333
+Blank-image PMI,1.3,0.044
+Blank-image PMI,1.35,0.04
+Blank-image PMI,1.4,0.035
+Blank-image PMI,1.45,0.03166666666666667
+Blank-image PMI,1.5,0.028666666666666667
+Shuffled-x PMI,0.0,0.44133333333333336
+Shuffled-x PMI,0.05,0.43633333333333335
+Shuffled-x PMI,0.1,0.4246666666666667
+Shuffled-x PMI,0.15,0.4166666666666667
+Shuffled-x PMI,0.2,0.4036666666666667
+Shuffled-x PMI,0.25,0.388
+Shuffled-x PMI,0.3,0.37
+Shuffled-x PMI,0.35,0.34933333333333333
+Shuffled-x PMI,0.4,0.326
+Shuffled-x PMI,0.45,0.3016666666666667
+Shuffled-x PMI,0.5,0.2773333333333333
+Shuffled-x PMI,0.55,0.25
+Shuffled-x PMI,0.6,0.22633333333333333
+Shuffled-x PMI,0.65,0.20366666666666666
+Shuffled-x PMI,0.7,0.18466666666666667
+Shuffled-x PMI,0.75,0.17033333333333334
+Shuffled-x PMI,0.8,0.157
+Shuffled-x PMI,0.85,0.14166666666666666
+Shuffled-x PMI,0.9,0.13033333333333333
+Shuffled-x PMI,0.95,0.11866666666666667
+Shuffled-x PMI,1.0,0.10433333333333333
+Shuffled-x PMI,1.05,0.06066666666666667
+Shuffled-x PMI,1.1,0.04933333333333333
+Shuffled-x PMI,1.15,0.043
+Shuffled-x PMI,1.2,0.037
+Shuffled-x PMI,1.25,0.03233333333333333
+Shuffled-x PMI,1.3,0.028666666666666667
+Shuffled-x PMI,1.35,0.02666666666666667
+Shuffled-x PMI,1.4,0.023
+Shuffled-x PMI,1.45,0.019666666666666666
+Shuffled-x PMI,1.5,0.017666666666666667
+ICD (one unrelated image),0.0,0.44133333333333336
+ICD (one unrelated image),0.05,0.43566666666666665
+ICD (one unrelated image),0.1,0.42733333333333334
+ICD (one unrelated image),0.15,0.415
+ICD (one unrelated image),0.2,0.3983333333333333
+ICD (one unrelated image),0.25,0.376
+ICD (one unrelated image),0.3,0.351
+ICD (one unrelated image),0.35,0.33066666666666666
+ICD (one unrelated image),0.4,0.3
+ICD (one unrelated image),0.45,0.2733333333333333
+ICD (one unrelated image),0.5,0.24833333333333332
+ICD (one unrelated image),0.55,0.22366666666666668
+ICD (one unrelated image),0.6,0.20066666666666666
+ICD (one unrelated image),0.65,0.17866666666666667
+ICD (one unrelated image),0.7,0.158
+ICD (one unrelated image),0.75,0.137
+ICD (one unrelated image),0.8,0.12133333333333333
+ICD (one unrelated image),0.85,0.10533333333333333
+ICD (one unrelated image),0.9,0.08966666666666667
+ICD (one unrelated image),0.95,0.07666666666666666
+ICD (one unrelated image),1.0,0.06433333333333334
+ICD (one unrelated image),1.05,0.052
+ICD (one unrelated image),1.1,0.04666666666666667
+ICD (one unrelated image),1.15,0.04133333333333333
+ICD (one unrelated image),1.2,0.034333333333333334
+ICD (one unrelated image),1.25,0.03133333333333333
+ICD (one unrelated image),1.3,0.027666666666666666
+ICD (one unrelated image),1.35,0.024
+ICD (one unrelated image),1.4,0.021666666666666667
+ICD (one unrelated image),1.45,0.018666666666666668
+ICD (one unrelated image),1.5,0.016
+PoP: cross-image marginal (ours),0.0,0.44133333333333336
+PoP: cross-image marginal (ours),0.05,0.43633333333333335
+PoP: cross-image marginal (ours),0.1,0.426
+PoP: cross-image marginal (ours),0.15,0.417
+PoP: cross-image marginal (ours),0.2,0.4056666666666667
+PoP: cross-image marginal (ours),0.25,0.39066666666666666
+PoP: cross-image marginal (ours),0.3,0.36933333333333335
+PoP: cross-image marginal (ours),0.35,0.35033333333333333
+PoP: cross-image marginal (ours),0.4,0.33
+PoP: cross-image marginal (ours),0.45,0.299
+PoP: cross-image marginal (ours),0.5,0.2743333333333333
+PoP: cross-image marginal (ours),0.55,0.24833333333333332
+PoP: cross-image marginal (ours),0.6,0.22566666666666665
+PoP: cross-image marginal (ours),0.65,0.198
+PoP: cross-image marginal (ours),0.7,0.17733333333333334
+PoP: cross-image marginal (ours),0.75,0.154
+PoP: cross-image marginal (ours),0.8,0.136
+PoP: cross-image marginal (ours),0.85,0.11966666666666667
+PoP: cross-image marginal (ours),0.9,0.10666666666666667
+PoP: cross-image marginal (ours),0.95,0.097
+PoP: cross-image marginal (ours),1.0,0.08266666666666667
+PoP: cross-image marginal (ours),1.05,0.07066666666666667
+PoP: cross-image marginal (ours),1.1,0.060333333333333336
+PoP: cross-image marginal (ours),1.15,0.04733333333333333
+PoP: cross-image marginal (ours),1.2,0.041
+PoP: cross-image marginal (ours),1.25,0.03666666666666667
+PoP: cross-image marginal (ours),1.3,0.03233333333333333
+PoP: cross-image marginal (ours),1.35,0.026333333333333334
+PoP: cross-image marginal (ours),1.4,0.02266666666666667
+PoP: cross-image marginal (ours),1.45,0.018333333333333333
+PoP: cross-image marginal (ours),1.5,0.01633333333333333
+PoP-adaptive bin0,0.0,0.916
+PoP-adaptive bin0,0.05,0.914
+PoP-adaptive bin0,0.1,0.913
+PoP-adaptive bin0,0.15,0.909
+PoP-adaptive bin0,0.2,0.903
+PoP-adaptive bin0,0.25,0.89
+PoP-adaptive bin0,0.3,0.858
+PoP-adaptive bin0,0.35,0.823
+PoP-adaptive bin0,0.4,0.781
+PoP-adaptive bin0,0.45,0.71
+PoP-adaptive bin0,0.5,0.644
+PoP-adaptive bin0,0.55,0.582
+PoP-adaptive bin0,0.6,0.525
+PoP-adaptive bin0,0.65,0.457
+PoP-adaptive bin0,0.7,0.403
+PoP-adaptive bin0,0.75,0.35
+PoP-adaptive bin0,0.8,0.313
+PoP-adaptive bin0,0.85,0.271
+PoP-adaptive bin0,0.9,0.243
+PoP-adaptive bin0,0.95,0.219
+PoP-adaptive bin0,1.0,0.185
+PoP-adaptive bin0,1.05,0.154
+PoP-adaptive bin0,1.1,0.128
+PoP-adaptive bin0,1.15,0.096
+PoP-adaptive bin0,1.2,0.078
+PoP-adaptive bin0,1.25,0.066
+PoP-adaptive bin0,1.3,0.059
+PoP-adaptive bin0,1.35,0.044
+PoP-adaptive bin0,1.4,0.038
+PoP-adaptive bin0,1.45,0.029
+PoP-adaptive bin0,1.5,0.026
+PoP-adaptive bin1,0.0,0.329
+PoP-adaptive bin1,0.05,0.321
+PoP-adaptive bin1,0.1,0.305
+PoP-adaptive bin1,0.15,0.287
+PoP-adaptive bin1,0.2,0.261
+PoP-adaptive bin1,0.25,0.231
+PoP-adaptive bin1,0.3,0.204
+PoP-adaptive bin1,0.35,0.18
+PoP-adaptive bin1,0.4,0.161
+PoP-adaptive bin1,0.45,0.142
+PoP-adaptive bin1,0.5,0.138
+PoP-adaptive bin1,0.55,0.119
+PoP-adaptive bin1,0.6,0.107
+PoP-adaptive bin1,0.65,0.095
+PoP-adaptive bin1,0.7,0.089
+PoP-adaptive bin1,0.75,0.076
+PoP-adaptive bin1,0.8,0.062
+PoP-adaptive bin1,0.85,0.056
+PoP-adaptive bin1,0.9,0.05
+PoP-adaptive bin1,0.95,0.047
+PoP-adaptive bin1,1.0,0.04
+PoP-adaptive bin1,1.05,0.036
+PoP-adaptive bin1,1.1,0.033
+PoP-adaptive bin1,1.15,0.029
+PoP-adaptive bin1,1.2,0.028
+PoP-adaptive bin1,1.25,0.026
+PoP-adaptive bin1,1.3,0.022
+PoP-adaptive bin1,1.35,0.019
+PoP-adaptive bin1,1.4,0.018
+PoP-adaptive bin1,1.45,0.016
+PoP-adaptive bin1,1.5,0.013
+PoP-adaptive bin2,0.0,0.079
+PoP-adaptive bin2,0.05,0.074
+PoP-adaptive bin2,0.1,0.06
+PoP-adaptive bin2,0.15,0.055
+PoP-adaptive bin2,0.2,0.053
+PoP-adaptive bin2,0.25,0.051
+PoP-adaptive bin2,0.3,0.046
+PoP-adaptive bin2,0.35,0.048
+PoP-adaptive bin2,0.4,0.048
+PoP-adaptive bin2,0.45,0.045
+PoP-adaptive bin2,0.5,0.041
+PoP-adaptive bin2,0.55,0.044
+PoP-adaptive bin2,0.6,0.045
+PoP-adaptive bin2,0.65,0.042
+PoP-adaptive bin2,0.7,0.04
+PoP-adaptive bin2,0.75,0.036
+PoP-adaptive bin2,0.8,0.033
+PoP-adaptive bin2,0.85,0.032
+PoP-adaptive bin2,0.9,0.027
+PoP-adaptive bin2,0.95,0.025
+PoP-adaptive bin2,1.0,0.023
+PoP-adaptive bin2,1.05,0.022
+PoP-adaptive bin2,1.1,0.02
+PoP-adaptive bin2,1.15,0.017
+PoP-adaptive bin2,1.2,0.017
+PoP-adaptive bin2,1.25,0.018
+PoP-adaptive bin2,1.3,0.016
+PoP-adaptive bin2,1.35,0.016
+PoP-adaptive bin2,1.4,0.012
+PoP-adaptive bin2,1.45,0.01
+PoP-adaptive bin2,1.5,0.01

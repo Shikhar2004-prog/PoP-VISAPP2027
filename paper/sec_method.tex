@@ -1,0 +1,95 @@
+\section{\uppercase{Method}}
+\label{sec:method}
+
+\subsection{Evidence and Prior in a VLM Reading}
+\noindent Let $x$ be a cropped word image with transcription $y$. A VLM prompted to read the word defines a sequence distribution, scored by teacher forcing as
+\begin{equation}
+\log p_\theta(c\mid x)=\sum_{t=1}^{|c|+1}\log p_\theta\!\left(c_t \mid c_{<t},x\right),
+\label{eq:tf}
+\end{equation}
+where $c_{|c|+1}$ is the end-of-turn token. Writing $\bar p_\theta(c)=\mathbb{E}_{x'\sim\mathcal{D}}[p_\theta(c\mid x')]$ for the model's \emph{marginal} reading over document crops, Bayes' rule gives
+\begin{equation}
+\log p_\theta(c\mid x)=\underbrace{\log \frac{p_\theta(c\mid x)}{\bar p_\theta(c)}}_{\text{pixel evidence}}+\underbrace{\log \bar p_\theta(c)}_{\text{generic prior}} .
+\label{eq:split}
+\end{equation}
+The prior term is learned from the VLM's pre-training text, not from the document collection at hand. When degradation flattens the evidence term, the generic prior decides between visually similar candidates. The result is a fluent, valid word that is not in the image. We call this \emph{prior pull}.
+
+\paragraph{Measuring prior pull.} With a lexicon $\mathcal{L}$ and unigram counts $f$ from training pages, we split errors into real-word errors $\mathrm{RW}=\Pr[\hat y\neq y,\hat y\in\mathcal{L}]$ and non-word errors $\mathrm{NW}=\Pr[\hat y\neq y,\hat y\notin\mathcal{L}]$. The naive prior-pull rate $\Pr[f(\hat y)>f(y)\mid\mathrm{RW}]$ is biased downward under Zipf's law, because most lexicon words are rarer than the frequent words they replace. We therefore report the \emph{frequency percentile among competitors} (FPC): the percentile of $f(\hat y)$ among all lexicon words at the same edit distance from $y$ as $\hat y$. A reader without frequency preference scores 50\%. We also report a model-internal version: how often $\bar p_\theta(\hat y)>\bar p_\theta(y)$, compared with a random candidate from the same set. A controlled probe complements both (Sec.~\ref{sec:setup}).
+
+\subsection{\ours: Re-weighing Evidence and Priors}
+\input{fig_arch}
+\noindent Fig.~\ref{fig:arch} shows the full pipeline. \ours{} rescores a small candidate set $\mathcal{C}(x)$ with a log-linear product of four experts. Each expert isolates one source of information:
+\begin{equation}
+\hat y=\arg\max_{c\in\mathcal{C}(x)}\ \mathbf{w}_{b(x)}^{\top}\,\boldsymbol{\phi}(c,x),
+\label{eq:pop}
+\end{equation}
+\begin{align*}
+\boldsymbol{\phi}=\big[&\underbrace{\log p_\theta(c|x)}_{\text{E1}},\ \underbrace{\log\hat p_\theta(c)}_{\text{E2}},\ \underbrace{\log f(c),\,[c\!\in\!\mathcal{L}]}_{\text{E3}},\\
+&\underbrace{\log P(t|c),\,[c\!=\!t]}_{\text{E4}}\big].
+\end{align*}
+
+\noindent\textbf{E1, image evidence.} The VLM's teacher-forced score, Eq.~\eqref{eq:tf}.
+
+\noindent\textbf{E2, generic VLM prior.} The marginal of Eq.~\eqref{eq:split}, estimated by Monte Carlo over a bank $\mathcal{B}_s$ of $K{=}8$ real word crops from \emph{training} pages, degraded like the input:
+\begin{equation}
+\log \hat p_\theta(c)=\log \tfrac{1}{K}\textstyle\sum_{k=1}^{K} p_\theta(c\mid x'_k).
+\label{eq:bank}
+\end{equation}
+A negative weight on E2 subtracts the generic prior, as in PMI or contrastive decoding~\cite{leng2024vcd,zhao2025icd}. Unlike a noised or blank image, the bank stays in distribution. Since $\mathcal{B}_s$ does not depend on $x$, E2 is computed once per distinct string and cached.
+
+\noindent\textbf{E3, document prior.} Log unigram frequency (add-$\tfrac12$) and lexicon membership from training pages. Combined with a negative E2, this \emph{swaps} the VLM's generic prior for the collection's own prior. It is a label-shift correction in the sense of Bayes' rule.
+
+\noindent\textbf{E4, a second, low-prior reader.} The diagnosis (Sec.~\ref{sec:results}) shows that VLM errors are mostly \emph{valid words}, whereas Tesseract~\cite{smith2007tesseract} errors are mostly \emph{non-words}: Tesseract misreads glyphs but rarely guesses words. Its output $t$ is therefore noisy but largely unbiased evidence about the glyphs. We score it with a visual-confusion channel $\log P(t\mid c)=\sum\log P(b\mid a)$ over the code-point alignment of $c$ and $t$, with $P(b\mid a)$ estimated from smoothed counts of OCR edits on training pages, following the noisy-channel tradition~\cite{kernighan1990spelling,brill2000improved}. We add an exact-agreement indicator.
+
+\noindent\textbf{Evidence gate.} How much each expert should be trusted depends on how legible the crop is. We compute the entropy $H(x)$ of the E1 posterior over $\mathcal{C}(x)$, split it at the validation tertiles into $B{=}3$ bins, and learn one weight vector $\mathbf{w}_b$ per bin. This generalises an evidence-adaptive PMI weight $\lambda(x)$.
+
+\noindent\textbf{Learning the weights.} Let $\mathcal{V}$ be the labelled validation images whose truth lies in $\mathcal{C}(x)$. The $6B{=}18$ weights minimise
+\begin{align}
+\mathcal{J}(\mathbf{w})=&-\frac{1}{|\mathcal{V}|}\sum_{(x,y)\in\mathcal{V}}\Big[g_{\mathbf{w}}(y,x)-\log\!\!\sum_{c\in\mathcal{C}(x)}\!\!e^{g_{\mathbf{w}}(c,x)}\Big]\nonumber\\
+&+\rho\|\mathbf{w}\|_2^2,\qquad g_{\mathbf{w}}(c,x)=\mathbf{w}_{b(x)}^{\top}\boldsymbol{\phi}(c,x),
+\label{eq:obj}
+\end{align}
+the conditional likelihood of the true word within its candidate set. Features are standardised, and $\rho\in\{10^{-4},10^{-3},10^{-2}\}$ is chosen by page-grouped 5-fold cross-validation on validation pages. $\mathcal{J}$ is a sum of log-sum-exp terms minus linear terms plus a strictly convex penalty, so it is strictly convex with a unique minimiser. We solve it with L-BFGS. This fit is the only supervision \ours{} uses. We use the 600 validation words; Sec.~\ref{sec:results} shows that 100 words recover most of the gain.
+
+\subsection{Theoretical Analysis}
+\label{sec:theory}
+
+\noindent\textbf{Proposition 1 (prior swap).} \emph{Assume the VLM's reading factorises as $p_\theta(c\mid x)\propto q(x\mid c)\,\bar p_\theta(c)$ with a reading likelihood $q$ shared across collections, and that the target collection has word prior $\pi(c)$. Then the Bayes-optimal reading under $\pi$ is}
+\begin{equation}
+\hat y^{\star}=\arg\max_{c}\ \log p_\theta(c\mid x)-\log\bar p_\theta(c)+\log\pi(c).
+\label{eq:swap}
+\end{equation}
+\emph{Proof.} $p_\pi(c\mid x)\propto q(x\mid c)\pi(c)\propto p_\theta(c\mid x)\,\pi(c)/\bar p_\theta(c)$, and normalisation does not depend on $c$. $\square$
+
+\noindent With $\pi\approx f$, Eq.~\eqref{eq:swap} is \ours{} with weights $(1,-1,1)$ on (E1, E2, E3) and none on E4. This is the classical prior-shift correction~\cite{saerens2002adjusting} applied to a sequence model. \ours{} relaxes the exact exponents in two ways. The experts are tempered (product-of-experts~\cite{hinton2002poe} or log-linear pooling), which absorbs miscalibration of $p_\theta$ and the Monte-Carlo noise of $\hat p_\theta$. And E4 adds a second likelihood $P(t\mid c)$, which is conditionally independent evidence when the two readers' errors are independent given $c$. Under that assumption the two likelihoods multiply, so E1 and E4 enter additively in log space.
+
+\noindent\textbf{Proposition 2 (when subtraction helps).} \emph{Fix an image, its truth $y$ and a competitor $z$, and let $D_0=\log p_\theta(y|x)-\log p_\theta(z|x)$ and $\Delta=\log\hat p_\theta(y)-\log\hat p_\theta(z)$. Under $s_\lambda=\log p_\theta(\cdot|x)-\lambda\log\hat p_\theta(\cdot)$ with $\lambda\ge 0$:
+(i) if $\Delta>0$ (the truth is the more probable string a priori), increasing $\lambda$ can only turn a correct pairwise ranking into an error;
+(ii) if $\Delta<0$, an error ($D_0<0$) is repaired exactly when $\lambda>\lambda^*=D_0/\Delta$.}
+\emph{Proof.} $s_\lambda(y)-s_\lambda(z)=D_0-\lambda\Delta$ is linear in $\lambda$ with slope $-\Delta$. $\square$
+
+\noindent So a global $\lambda$ trades \emph{at-risk} pairs (correct, $\Delta>0$) against \emph{fixable} ones (wrong, $\Delta<0$). Sec.~\ref{sec:whynot} measures both populations. The gate turns the single $\lambda$ into a piecewise-constant $\lambda(x)$ and can therefore subtract only where fixable pairs dominate.
+
+\noindent\textbf{Why entropy.} If $\mathcal{C}(x)$ contains the truth, the E1 posterior entropy $H(x)$ measures how much uncertainty the image leaves among the candidates. It is near zero when the image decides the reading, and approaches $\log|\mathcal{C}|$ when the image is uninformative and only priors can decide. It is label-free, uses the same forward pass as E1, and, unlike the degradation factor $s$, is available at test time.
+
+\subsection{Candidate Generation}
+\noindent $\mathcal{C}(x)$ ($|\mathcal{C}|\le 24$) contains the VLM greedy reading, its 8-beam n-best list, the Tesseract reading, and lexicon words within code-point edit distance~2 of the greedy, top-two beam and Tesseract seeds. Neighbours are found with a symmetric-delete index~\cite{garbe2012symspell} and ranked by the same confusion channel, at most six per seed. Out-of-lexicon VLM hypotheses stay in the set, so unseen words remain readable.
+
+\begin{figure}[!htb]
+\centering
+\fbox{\begin{minipage}{0.95\linewidth}\footnotesize
+\textbf{Algorithm 1: \ours{} inference} (weights $\{\mathbf{w}_b\}$, bin edges, $\mathcal{L}$, $f$, $P(b|a)$, bank $\mathcal{B}_s$ given)\\[2pt]
+\textbf{Input:} word crop $x$.\quad \textbf{Output:} reading $\hat y$.\\[-6pt]
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\leftmargin}{12pt}
+\item Place $x$ on the $112{\times}448$ canvas; VLM greedy and 8-beam n-best; Tesseract reading $t$.
+\item Seeds $\leftarrow$ greedy $\cup$ beams $\cup\{t\}$; add up to 6 lexicon neighbours (edit dist.\ $\le2$) per top seed, ranked by $-\log P(\text{seed}|c)$; truncate to $|\mathcal{C}|\le24$.
+\item Prefill (prompt, $x$) once; score every $c\in\mathcal{C}$ by teacher forcing on the shared KV cache $\Rightarrow$ E1.
+\item Look up cached E2 $=\log\frac1K\sum_k p_\theta(c|x'_k)$ (computed once per string); E3 $=\log(f(c){+}\tfrac12)$, $[c\in\mathcal{L}]$; E4 $=\log P(t|c)$, $[c=t]$.
+\item $H\leftarrow$ entropy of $\mathrm{softmax}_{c}\,$E1; $b\leftarrow$ bin of $H$.
+\item \textbf{return} $\arg\max_{c\in\mathcal{C}}\mathbf{w}_b^{\top}\boldsymbol{\phi}(c,x)$.
+\end{enumerate}
+\textbf{Fitting} (once): run steps 1--5 on labelled validation crops; minimise Eq.~\eqref{eq:obj} with L-BFGS.
+\end{minipage}}
+\end{figure}
+
+\paragraph{Efficient scoring.} Every crop is placed on a fixed $112{\times}448$ white canvas, so all prompts have the same length. The image and prompt prefix is prefilled once and its key-value cache is shared by all candidates. Only the few answer tokens are recomputed. With E2 cached, \ours{} needs one prefill per word. In our logs, scoring all candidates under two conditioning images (the input and an ablation null) took 0.23\,s per word on a shared RTX A6000. The 8-beam decoding that produces the n-best list costs more than that.

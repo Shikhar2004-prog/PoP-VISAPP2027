@@ -1,0 +1,30 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.67it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:00<00:00, 17.64it/s]
+The image processor of type `Qwen2VLImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. Note that this behavior will be extended to all models in a future release.
+The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+8/10000 3s
+408/10000 91s
+808/10000 177s
+1208/10000 271s
+1608/10000 421s
+2008/10000 570s
+2408/10000 716s
+2808/10000 819s
+3208/10000 906s
+3608/10000 993s
+4008/10000 1099s
+4408/10000 1244s
+4808/10000 1394s
+5208/10000 1541s
+5608/10000 1700s
+6008/10000 1810s
+6408/10000 1900s
+6808/10000 1987s
+7208/10000 2075s
+7608/10000 2162s
+8008/10000 2251s
+8408/10000 2343s
+8808/10000 2438s
+9208/10000 2533s
+9608/10000 2628s
+done 10000

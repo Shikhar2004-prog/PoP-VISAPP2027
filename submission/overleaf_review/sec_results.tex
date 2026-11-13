@@ -1,0 +1,180 @@
+\section{\uppercase{Results}}
+\label{sec:results}
+
+\subsection{Diagnosis: VLMs Guess Words, Tesseract Misreads Glyphs}
+\label{sec:diag}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/diag.pdf}
+\caption{\textbf{Prior pull on test words.} (a) Share of reading errors that are valid lexicon words. (b) Frequency percentile of the substituted word among lexicon competitors at the same edit distance from the truth (chance 50\%).}
+\label{fig:diag}
+\end{figure}
+
+\noindent Fig.~\ref{fig:diag} and Table~\ref{tab:diag} show that the two readers fail in qualitatively different ways. \PctRWshareVLM{} of Qwen2.5-VL-7B errors are valid Hindi words, against \PctRWshareTess{} for Tesseract. The VLM's substitutes sit at the \FPCvlm{} frequency percentile among equidistant competitors, against the \FPCtess{} for Tesseract. The naive test ``is the substitute more frequent than the truth?'' gives only \PPRcorpusVLM{} for the VLM and would wrongly suggest \emph{no} pull. The truth words are mostly frequent function words, so almost any substitute is rarer; this is the Zipfian bias that FPC corrects. The model's own prior agrees with the corpus view: in \PPRmodelVLM{} of real-word errors the VLM marginal $\hat p_\theta$ (E2) prefers the substitute over the truth, against \PPRchanceVLM{} for a random candidate. The pull is present even on clean scans ($s{=}1$), where the model turns short function words into unrelated content words (Fig.~\ref{fig:qual}, first rows).
+
+\begin{table}[!htb]
+\caption{Error anatomy on test words (\%). RW share: real-word errors among all errors. PPR: substitute more frequent than truth. FPC: frequency percentile among equidistant competitors (chance 50). PPR (model prior): $\hat p_\theta(\hat y)>\hat p_\theta(y)$, with the rate for a random candidate as ``chance''.}
+\label{tab:diag}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\input{tables/diag}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/probe.pdf}
+\caption{\textbf{Pseudo-word probe} (Qwen2.5-VL-7B, \NProbe{} words). Bars show what the model outputs for a rendered \emph{non-word} one visual confusion away from a real word. The line shows accuracy on the corresponding real words.}
+\label{fig:probe}
+\end{figure}
+
+\paragraph{The probe isolates the prior.} On clean renders the VLM reads real words at \RealClean{} but transcribes the matched non-words faithfully only \FaithClean{} of the time (Fig.~\ref{fig:probe}). In \RevertClean{} of cases it returns exactly the source word, \emph{undoing} the edit, and in \AutoCorrClean{} overall (including those reverts) it returns some valid word. Real and pseudo-words are rendered identically and differ by one glyph, so the language prior is the most plausible cause of the gap. With degradation the autocorrect rate grows to \AutoCorrFour{} at $\times4$ and \AutoCorrSix{} at $\times6$.
+
+\subsection{Main Results}
+
+\begin{table}[!htb]
+\caption{\textbf{Main results} on \NtestImgs{} test images (Qwen2.5-VL-7B, all five factors pooled; WER$_{\times4}$ at $s{=}4$). RW/NW: real-word / non-word error rate (they sum to WER). CI: page-clustered bootstrap. $^\dagger$The weight $\lambda\in[0,1.5]$ selected on validation was 0 for every null, so these rows equal Candidate MAP (see Fig.~\ref{fig:lambda}).}
+\label{tab:main}
+\centering\scriptsize\setlength{\tabcolsep}{1.6pt}
+\input{tables/main}
+\end{table}
+
+\noindent Table~\ref{tab:main} compares \ours{} with single readers and with rescoring baselines that share its candidate set. \ours{} lowers pooled WER from \WERgreedy\% (VLM greedy) to \WERpop\%, a \RelGreedy\% relative reduction (paired bootstrap $p{<}0.001$). At $\times4$ the reduction is from \WERgreedyFour\% to \WERpopFour\% (\RelFour\% relative). Real-word errors fall from \RWgreedy\% to \RWpop\% and non-word errors from \NWgreedy\% to \NWpop\%. The strongest baselines are shallow fusion with the document prior (\WERfusion\%) and the prior swap E1+E2+E3 (\WERswap\%). A non-learned rule that falls back to Tesseract when the VLM output is not a word reaches \WERrule\%. Combining the two readers is not what helps by itself; \emph{weighing} them is.
+
+\paragraph{Reading the table.} Three patterns stand out. First, every rescoring method that only reorders the VLM's own hypotheses (candidate MAP and all prior-subtraction rows) stays within 1.5 points of greedy decoding. The VLM's own scores already rank its guesses consistently, and the information needed to correct them is not in E1 alone. Second, methods that add the document prior (fusion, prior swap) cut non-word errors from \NWgreedy\% to below 3\% but leave real-word errors unchanged or slightly higher: they turn garbled readings into \emph{some} valid word, not necessarily the printed one. Third, only \ours{} reduces both error types at once. The second reader supplies the glyph-level evidence needed to choose \emph{which} valid word. The high CER of beam top-1 (63.5\%) at near-greedy WER comes from occasional run-on beam outputs. Rescoring with an end-of-turn token in E1 removes them.
+
+\begin{table}[!htb]
+\caption{WER (\%) per degradation factor (Qwen2.5-VL-7B). The last row is the oracle bound set by candidate recall.}
+\label{tab:factor}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/factor}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/factor.pdf}
+\caption{WER and real-word error rate against downsampling factor. \ours{} gains most at moderate degradation ($\times3$--$\times4$), where evidence is weakened but not erased.}
+\label{fig:factor}
+\end{figure}
+
+\paragraph{Where the gains come from.} Table~\ref{tab:factor} and Fig.~\ref{fig:factor} show gains at every factor, including the original scans ($\times1$), where WER drops from 18.8\% to 7.9\%. On clean scans the improvement comes mainly from the content-word hallucinations analysed in Sec.~\ref{sec:qual}. In Fig.~\ref{fig:factor} (right), Tesseract has the lowest real-word error rate at every factor, the mirror image of its high non-word rate: it rarely produces a wrong valid word. \ours{} cuts the VLM's real-word error rate by 36--45\% at $\times1$--$\times4$ (e.g.\ 26.4\%$\to$16.9\% at $\times4$), and at $\times1$--$\times2$ it falls below Tesseract's (6.5\% vs.\ 7.0\% at $\times1$). The largest absolute gain is at $\times4$, where the VLM still ranks the truth among its candidates (recall \RecallE\%) but loses it to a familiar competitor. At $\times6$ candidate recall drops to \RecallG\%, which bounds any reranker. The remaining errors there reflect lost evidence, which reranking cannot repair.
+
+\paragraph{Out-of-lexicon words.} A document prior could suppress words missing from the training lexicon (\NOOV{} test words, \OOVtest). Shallow fusion does this: its WER on these words rises to \OOVFusion\%, against \OOVGreedy\% for greedy decoding. \ours{} instead lowers it to \OOVPop\%, because the second reader and the image can still outvote the lexicon. The gain on in-lexicon words is larger (\IVGreedy\%$\to$\IVPop\%).
+
+\subsection{Where Prior Pull Bites: Word Length}
+\label{sec:length}
+
+\begin{table}[!htb]
+\caption{Test WER (\%) by word length in aksharas (orthographic syllables), all factors pooled (Qwen2.5-VL-7B).}
+\label{tab:length}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/length}
+\end{table}
+
+\noindent Short words carry the least visual evidence and the strongest prior, so prior pull should hit them hardest. Table~\ref{tab:length} confirms this. On single-akshara words (\LenOneN{} words, mostly function words and postpositions) the VLM is \emph{worse} than Tesseract (\LenOneGreedy\% vs.\ \LenOneTess\% WER), the only length at which this happens. These are exactly the words it replaces with fluent alternatives such as \dv{q_ke}$\to$\dv{q_surya}. \ours{} nearly halves their error (\LenOneGreedy\%$\to$\LenOnePop\%), its largest gain at any length. For longer words the VLM's language knowledge is an asset, and \ours{} keeps it (\LenTwoGreedy\%$\to$\LenTwoPop\% on two-akshara words). Tesseract's error is flat across lengths, the signature of a reader that does not guess.
+
+\subsection{Why Subtracting the Prior Is Not Enough}
+\label{sec:whynot}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/lambda.pdf}
+\caption{\textbf{Pure prior subtraction hurts.} Left: validation WER change against $\lambda$ for E1$-\lambda\,$E2, per factor. Right: validation WER for four estimates of the prior. No curve drops meaningfully below its value at $\lambda{=}0$.}
+\label{fig:lambda}
+\end{figure}
+
+\noindent Prior pull suggests subtracting the prior. Fig.~\ref{fig:lambda} shows that this fails in every form we tried: the noise image of VCD, the image-free prompt of M3ID, one unrelated image as in ICD, and our in-distribution bank marginal. At no degradation level does any $\lambda{>}0$ lower validation WER by more than one word in 600 (0.17 points, bank null at $\times2$, $\lambda{=}0.05$). Beyond $\lambda{\approx}0.1$ error rises steeply, and pooled validation selects $\lambda{=}0$ for every null. This matches the negative contrastive-decoding result reported for Ancient Greek OCR~\cite{karamolegkou2026reading}. The reason is that the prior is not only harmful. For short, frequent Hindi words the prior is often \emph{right}, and removing it promotes rare look-alikes. The probe shows the other side. Scoring only the rendered non-word against its source word, the VLM prefers the faithful non-word in \ProbeMapOne{} of clean and \ProbeMapFour{} of $\times4$ images. After subtracting the bank prior ($\lambda{=}1$) it does so in \ProbePmiOne{} and \ProbePmiFour. Subtraction therefore works when the truth is the \emph{rarer} string and hurts when it is the more frequent one. Real text is dominated by the latter, so no single $\lambda$ can win.
+
+\begin{table}[!htb]
+\caption{\textbf{Proposition 2 on real data} (test images whose truth is in $\mathcal{C}$; strongest E1 competitor; \%). \emph{At risk}: correct and truth a-priori more probable, so subtraction can only break them. \emph{Fixable}: wrong and truth a-priori less probable. \emph{Unfixable}: wrong but truth more probable. Median $\lambda^*$: weight needed to flip a fixable error.}
+\label{tab:theory}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/theory}
+\end{table}
+
+Proposition~2 makes this quantitative (Table~\ref{tab:theory}). Over \ThN{} Qwen2.5-VL-7B test images, \ThAtRisk\% are correct readings in which the truth is \emph{more} probable under the VLM's own prior than its strongest competitor. Any $\lambda{>}0$ pushes these towards errors. Only \ThFixable\% are errors that subtraction could repair, and repairing a typical one needs $\lambda^*{\approx}\ThLamStar$. That is a weight at which most at-risk readings have already been lost. A further \ThUnfixable\% are errors in which the truth is a-priori \emph{more} probable, which subtraction makes worse. The same imbalance holds for all three readers, so the negative result is structural, not an artefact of one model or one null estimate. What helps is to \emph{replace} the generic prior with the collection's own (E3) and to add independent glyph evidence (E4).
+
+\begin{table}[!htb]
+\caption{Learned \ours{} weights (standardised features) per evidence bin. The VLM-prior expert E2 changes sign: kept on confident crops, subtracted on ambiguous ones.}
+\label{tab:weights}
+\centering\footnotesize
+\input{tables/weights}
+\end{table}
+
+\noindent The learned weights (Table~\ref{tab:weights}) show this division of labour. On confident crops (low $H$) the image term dominates and E2 is weakly \emph{added} (\WpriorLow). On ambiguous crops E2 is \emph{subtracted} (\WpriorHigh), and the weight of the second reader E4 grows until, in the most ambiguous bin, it exceeds that of the image term. This is the evidence-adaptive debiasing that a single global $\lambda$ cannot express. The other weights follow the same logic. The image weight falls monotonically from low to high entropy, and the document prior E3 stays roughly constant across bins, acting as a fixed tie-breaker. Agreement with Tesseract ($[c{=}t]$) is rewarded most where the VLM is confident: two independent readers agreeing on a sharp crop is strong evidence. Its net effect on WER, however, is small: removing E2 costs \DdropPrior{} points ($p{=}\PdropPrior$), and removing the gate is not significant ($p{=}\PdropGate$).
+
+\subsection{Ablations}
+
+\begin{table}[!htb]
+\caption{\textbf{Ablations} of \ours{} (Qwen2.5-VL-7B, test). $\Delta$: WER change in points (positive = worse). $p$: paired page-clustered bootstrap against full \ours{}. Candidate recall is given for the restricted sets.}
+\label{tab:ablation}
+\centering\scriptsize\setlength{\tabcolsep}{2.5pt}
+\input{tables/ablation}
+\end{table}
+
+\noindent Table~\ref{tab:ablation} isolates each design choice.
+\begin{itemize}
+\item \textbf{Image evidence (E1)} is indispensable. Without it, the learned combination of priors and Tesseract reaches only \WERtextonly\%, barely better than the VLM alone (\WERgreedy\%).
+\item \textbf{The second reader (E4)} contributes most among the rest (+\DdropReader{} points when removed), then \textbf{the document prior (E3)} (+\DdropDoc).
+\item \textbf{Learned confusion costs} beat uniform edit costs.
+\item \textbf{Candidates:} each candidate source adds recall and accuracy. With Tesseract's reading in the set and lexicon neighbours from learned confusions, oracle recall at $\times4$ rises to \RecallFour\%.
+\item \textbf{Robustness:} weights fitted only on validation crops with $s{\le}3$ transfer to the unseen $\times4$ and $\times6$ levels with almost no loss (\WERtransfer\% vs.\ \WERpop\%). Adding the remaining nulls (noise, no image, blank, shuffled, single image) as extra experts changes nothing.
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/dataeff.pdf}
+\caption{\textbf{Label efficiency.} Test WER of \ours{} when its 18 weights are fitted on $n$ validation words (each at all five factors; mean $\pm$ s.d.\ over 10 draws).}
+\label{fig:dataeff}
+\end{figure}
+
+\paragraph{Label efficiency.} \ours{} has 18 parameters. Fitted on only 25 labelled words it reaches \WERdeTwentyfive\% WER, and on 100 words \WERdeHundred\% (Fig.~\ref{fig:dataeff}). Both are well below every baseline in Table~\ref{tab:main}. Adapting to a new collection therefore takes a few minutes of annotation.
+
+\subsection{Across Readers}
+
+\begin{table}[!htb]
+\caption{\ours{} with three VLM readers (test WER, \%). Fusion is shallow fusion with the document prior (E1+E3).}
+\label{tab:models}
+\centering\scriptsize\setlength{\tabcolsep}{2.6pt}
+\input{tables/models}
+\end{table}
+
+\noindent Table~\ref{tab:models} repeats the full pipeline (generation, candidates, E2 bank, weight fitting) for two smaller readers. The gains hold for each VLM (paired bootstrap $p{\le}0.001$ against greedy and against fusion), so \ours{} does not depend on one model. Two observations stand out. The weakest reader, Qwen2.5-VL-3B (56.5\% greedy WER), gains the most in absolute terms. And with \ours{}, the 2B and 7B readers end up within one point of each other (23.9\% vs.\ 24.4\%), although their greedy WERs differ by 3.5 points. Once the prior is re-weighted and a second reader arbitrates, what remains is mostly the ranking information in E1, which small VLMs also provide. Fig.~\ref{fig:diag} shows why the method transfers: all three VLMs show the same prior-pull signature, with substitutes at the 74th--81st frequency percentile, even though the 2B model makes fewer real-word errors on clean crops.
+
+\subsection{Qualitative and Decision Analysis}
+\label{sec:qual}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figs/qual.pdf}
+\caption{\textbf{Qualitative test cases} (Qwen2.5-VL-7B), grouped by which reader was right. Rows were selected by a fixed rule (first word IDs per group, one row per distinct word), not by hand. Green: correct; red: wrong, marked as a valid lexicon word or a non-word.}
+\label{fig:qual}
+\end{figure}
+
+\begin{table}[!htb]
+\caption{\textbf{Decision analysis} on all \NtestImgs{} test images: accuracy of \ours{} (\%) by which of the two readers is right. The oracle always picks the correct reader when one exists.}
+\label{tab:decision}
+\centering\footnotesize
+\input{tables/decision}
+\end{table}
+
+\noindent Fig.~\ref{fig:qual} and Table~\ref{tab:decision} answer the obvious objection that \ours{} might simply fall back on Tesseract whenever the VLM looks unsure.
+
+\noindent\textbf{(a) The VLM substitutes a valid word on a sharp crop.} These are the clearest prior-pull cases. On $\times1$--$\times2$ crops the VLM reads the postposition \dv{q_ke} as \dv{q_surya} (``sun''), and look-alikes such as \dv{q_ki}$\to$\dv{q_ko}. Tesseract reads the glyphs correctly, and \ours{} follows it in \DecTessOnly\% of all such cases.
+
+\noindent\textbf{(b) Both readers are wrong.} This is the case no reader-selection rule can solve. \ours{} still recovers \DecBothWrong\% of these \DecBothWrongN{} images (\DecBothWrongFixed{} words). The truth comes from a lower beam or a confusion-channel neighbour that agrees with both the image and the document prior. Examples include \dv{q_baithkar}, read as a non-word by both readers.
+
+\noindent\textbf{(c) The VLM is right and Tesseract is wrong.} \ours{} keeps the VLM's reading in \DecVlmOnly\% of these \DecVlmOnlyN{} images, so it does \emph{not} blindly trust the second reader. A garbled Tesseract output has low channel likelihood under every candidate, and the image expert decides.
+
+\noindent\textbf{Beyond reader selection.} Because of (b), \ours{} (\DecPop\%) exceeds even the oracle that always picks whichever reader is right (\DecOracle\%). It combines evidence rather than switching between readers.
+
+\noindent\textbf{(d) Failures} show the cost of trusting priors. Where both readers are uncertain, \ours{} can promote a frequent word (\dv{q_hi}$\to$\dv{q_hai}) or be pulled towards a Tesseract misreading of a degraded matra (\dv{q_mujhe}$\to$\dv{q_mudaa}). Over the test set, \ours{} corrects \QualFixed{} of the \QualGreedyErr{} greedy errors and breaks \QualBroken{} of the \QualGreedyOk{} correct greedy readings, a ratio of about 15 to 1.
+
+\begin{table}[!htb]
+\caption{Anatomy of the remaining \ours{} errors on test: the share in which the true word is not in the candidate set, so that no scoring can recover it.}
+\label{tab:residual}
+\centering\footnotesize\setlength{\tabcolsep}{3.2pt}
+\input{tables/residual}
+\end{table}
+
+\noindent\textbf{What is left.} Table~\ref{tab:residual} splits \ours{}'s remaining errors into \emph{recall} misses (the truth was never proposed) and \emph{ranking} errors (it was proposed but outscored). Overall, \ResMissAll\% are recall misses, rising to \ResMissSix\% at $\times6$. Even at $\times1$--$\times4$ they account for \ResMissLow\%. Scoring is therefore no longer the main bottleneck. Further gains will come from better candidate generation, for example a third reader's n-best list or wider confusion edits.
+
