@@ -3,6 +3,8 @@
 Code, data splits, cached model scores, paper (review + camera-ready) and poster for the VISAPP 2027 submission
 by **Shikhar Dubey** (IIT Mandi).
 
+**Paper:** [camera-ready PDF](https://shikhar2004-prog.github.io/portfolio/papers/pixels-over-priors-visapp2027.pdf) · **DOI:** [10.5281/zenodo.25422719](https://doi.org/10.5281/zenodo.25422719)
+
 > VLMs read degraded Devanagari fluently but not faithfully: when pixels are ambiguous, the language prior substitutes a
 > familiar, valid word. Subtracting the prior (contrastive decoding) does not help. **PoP** rescores a small candidate set
 > with a gated log-linear product of four experts (image evidence, the VLM's generic prior, the document prior, and a
